@@ -1,0 +1,555 @@
+/* 
+  分數魔法烘焙屋傳送門 portal.css
+  設計主題：溫馨馬卡龍烘焙魔法屋
+*/
+
+:root {
+  /* 全域調色盤 */
+  --bg-primary: #fdfbf7;
+  --bg-secondary: #f7f3eb;
+  --text-main: #5d4037; /* 深巧克力褐 */
+  --text-muted: #8d6e63; /* 淺巧克力褐 */
+  --white: #ffffff;
+  
+  /* 五個版本的專屬顏色 */
+  --color-v1-bg: #fff0f0;
+  --color-v1-accent: #ff7676;
+  --color-v1-glow: rgba(255, 118, 118, 0.15);
+
+  --color-v2-bg: #fff8e7;
+  --color-v2-accent: #ffb03a;
+  --color-v2-glow: rgba(255, 176, 58, 0.15);
+
+  --color-v3-bg: #f0fcf9;
+  --color-v3-accent: #36bca0;
+  --color-v3-glow: rgba(54, 188, 160, 0.15);
+
+  --color-v4-bg: #f6f0ff;
+  --color-v4-accent: #9c66ff;
+  --color-v4-glow: rgba(156, 102, 255, 0.15);
+
+  --color-v5-bg: #f0f7ff;
+  --color-v5-accent: #3a9dff;
+  --color-v5-glow: rgba(58, 157, 255, 0.15);
+
+  /* 全域字體與圓角 */
+  --font-family: 'Fredoka', 'Quicksand', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 4px 12px rgba(93, 64, 55, 0.05);
+  --shadow-md: 0 10px 30px rgba(93, 64, 55, 0.08);
+  --shadow-lg: 0 15px 45px rgba(93, 64, 55, 0.12);
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* 基礎設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 漂浮星光背景 */
+.bg-sparkles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-item {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.12;
+  user-select: none;
+  animation: floatAround 18s infinite linear alternate;
+}
+
+@keyframes floatAround {
+  0% {
+    transform: translateY(0) rotate(0deg) translateX(0);
+  }
+  50% {
+    transform: translateY(-40px) rotate(180deg) translateX(20px);
+  }
+  100% {
+    transform: translateY(-80px) rotate(360deg) translateX(-20px);
+  }
+}
+
+/* 頁面主要包裹區 */
+.portal-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 60px 24px;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* 頂部 Hero 歡迎區 */
+.hero-section {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.hero-mascot-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+.mascot {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 4px 10px rgba(93, 64, 55, 0.15));
+  animation: bounceMascot 4s infinite ease-in-out;
+}
+
+.mascot.bunny {
+  animation-delay: 2s;
+}
+
+@keyframes bounceMascot {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.hero-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff7676, #9c66ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+  text-shadow: 0 4px 20px rgba(255, 118, 118, 0.05);
+}
+
+.hero-intro-bubble {
+  background: var(--white);
+  border: 2px solid var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 20px 32px;
+  max-width: 750px;
+  margin: 0 auto 24px auto;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+/* 引言氣泡裝飾小箭頭 */
+.hero-intro-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 10px;
+  border-style: solid;
+  border-color: transparent transparent var(--white) transparent;
+}
+.hero-intro-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 12px;
+  border-style: solid;
+  border-color: transparent transparent var(--bg-secondary) transparent;
+  z-index: -1;
+}
+
+.hero-intro-text {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  font-weight: 500;
+  color: var(--text-main);
+  text-align: justify;
+}
+
+/* 讀題按鈕 */
+.tts-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 2px solid var(--text-muted);
+  color: var(--text-main);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.tts-btn:hover {
+  background: var(--bg-secondary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.tts-btn.speaking {
+  border-color: #36bca0;
+  color: #36bca0;
+  animation: pulseSpeaking 1.5s infinite;
+}
+
+@keyframes pulseSpeaking {
+  0% { box-shadow: 0 0 0 0 rgba(54, 188, 160, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(54, 188, 160, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(54, 188, 160, 0); }
+}
+
+/* 遊戲選擇網格 */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+
+@media (min-width: 1024px) {
+  .portal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1200px) {
+  /* 如果有五個，可以用最後一個跨欄，或是保持 3 欄，我們在 JS 做調整，這裡寫響應式 */
+}
+
+/* 魔法傳送卡片樣式 */
+.magic-card {
+  background: var(--white);
+  border: 3px solid var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.magic-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 依版本個別設置主題 */
+.magic-card.v1 { --theme-color: var(--color-v1-accent); --theme-bg: var(--color-v1-bg); --theme-glow: var(--color-v1-glow); }
+.magic-card.v2 { --theme-color: var(--color-v2-accent); --theme-bg: var(--color-v2-bg); --theme-glow: var(--color-v2-glow); }
+.magic-card.v3 { --theme-color: var(--color-v3-accent); --theme-bg: var(--color-v3-bg); --theme-glow: var(--color-v3-glow); }
+.magic-card.v4 { --theme-color: var(--color-v4-accent); --theme-bg: var(--color-v4-bg); --theme-glow: var(--color-v4-glow); }
+.magic-card.v5 { --theme-color: var(--color-v5-accent); --theme-bg: var(--color-v5-bg); --theme-glow: var(--color-v5-glow); }
+
+.magic-card:hover {
+  border-color: var(--theme-color);
+  box-shadow: 0 15px 40px var(--theme-glow);
+}
+
+/* 卡片上方首部 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-emoji {
+  font-size: 2.2rem;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+/* 適合對象徽章 */
+.grade-badge {
+  background-color: var(--theme-bg);
+  color: var(--theme-color);
+  border: 1.5px solid var(--theme-color);
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 卡片主體描述 */
+.card-desc {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+/* 抽屜按鈕 */
+.drawer-toggle-btn {
+  background: none;
+  border: none;
+  color: var(--theme-color);
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 6px 0;
+  margin-bottom: 8px;
+  width: fit-content;
+}
+
+.drawer-toggle-btn .arrow-icon {
+  transition: var(--transition);
+}
+
+.magic-card.expanded .drawer-toggle-btn .arrow-icon {
+  transform: rotate(180deg);
+}
+
+/* 卡片折疊抽屜內容 (使用 CSS Grid 進行高度過渡動畫) */
+.card-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.magic-card.expanded .card-drawer {
+  grid-template-rows: 1fr;
+}
+
+.drawer-inner {
+  overflow: hidden;
+}
+
+.drawer-content-box {
+  padding: 12px 14px;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  border: 1.5px dashed var(--text-muted);
+}
+
+.info-item {
+  margin-bottom: 12px;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.info-title {
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.info-text {
+  color: var(--text-muted);
+  line-height: 1.5;
+  padding-left: 20px;
+}
+
+/* 前往傳送門按鈕 */
+.portal-go-btn {
+  width: 100%;
+  background-color: var(--theme-color);
+  color: var(--white);
+  border: none;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 10px var(--theme-glow);
+  transition: var(--transition);
+  text-decoration: none; /* 當 a 標籤時 */
+}
+
+.portal-go-btn:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 8px 20px var(--theme-glow);
+  transform: scale(1.02);
+}
+
+/* 學習進度路徑導引 (學習地圖) */
+.learning-path-section {
+  background: var(--white);
+  border: 3px solid var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  margin-top: 60px;
+  box-shadow: var(--shadow-md);
+}
+
+.section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.section-title-icon {
+  font-size: 2rem;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.path-steps-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .path-steps-container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.path-step {
+  flex: 1;
+  background-color: var(--bg-primary);
+  border: 2px solid var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  text-align: center;
+  position: relative;
+  transition: var(--transition);
+}
+
+.path-step:hover {
+  transform: translateY(-4px);
+  border-color: var(--step-color);
+}
+
+.path-step.s1 { --step-color: var(--color-v1-accent); }
+.path-step.s2 { --step-color: var(--color-v2-accent); }
+.path-step.s3 { --step-color: var(--color-v3-accent); }
+.path-step.s4 { --step-color: var(--color-v4-accent); }
+.path-step.s5 { --step-color: var(--color-v5-accent); }
+
+.path-step-badge {
+  background-color: var(--step-color);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 50px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.path-step-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.path-step-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* 步驟箭頭 (僅限桌面端) */
+@media (min-width: 768px) {
+  .path-step:not(:last-child)::after {
+    content: '➔';
+    position: absolute;
+    top: 50%;
+    right: -14px;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    z-index: 10;
+  }
+}
+
+/* 頁尾版權資訊 */
+.portal-footer {
+  text-align: center;
+  padding: 30px 24px;
+  margin-top: 40px;
+  border-top: 2px solid var(--bg-secondary);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer-slogan {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+/* 碎星噴灑特效容器 */
+.sparkle-particle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 9999;
+  font-size: 1rem;
+  animation: sparkleAnim 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes sparkleAnim {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0) rotate(var(--rot));
+    opacity: 0;
+  }
+}
