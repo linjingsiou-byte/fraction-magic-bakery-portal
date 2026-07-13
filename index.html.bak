@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分數魔法烘焙屋選單傳送門 - 國小二至四年級數學分數系列互動網站</title>
+  
+  <!-- SEO 元數據 -->
+  <meta name="description" content="歡迎光臨分數魔法烘焙屋傳送門！專為國小二、三、四年級學生設計的分數學習入口網站。精選單位分數、分數初步認識、同分母加減法與等值分數等多款好玩、吸睛的魔法烘焙互動遊戲，快樂學習分數概念！">
+  <meta name="keywords" content="分數, 等值分數, 單位分數, 分數的加減, 國小數學, 互動教學網頁, 分數魔法烘焙屋, 康軒數學">
+  <meta name="author" content="林敬修老師 & Antigravity">
+  
+  <!-- Google Fonts 遊戲感可愛字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- 引入專屬樣式表 -->
+  <link rel="stylesheet" href="portal_assets/css/portal.css">
+</head>
+<body>
+
+  <!-- 背景漂浮碎星裝飾 -->
+  <div class="bg-sparkles"></div>
+
+  <div class="portal-container">
+    
+    <!-- 頂部 Hero 區：世界觀引言 -->
+    <header class="hero-section">
+      <div class="hero-mascot-container">
+        <span class="mascot cat">🐱</span>
+        <span class="mascot bunny">🐰</span>
+      </div>
+      <h1 class="hero-title">分數魔法烘焙屋 🚪✨</h1>
+      
+      <div class="hero-intro-bubble">
+        <p class="hero-intro-text">
+          哈囉！實習烘焙魔法師！歡迎來到<strong>分數魔法烘焙屋</strong>！在這裡，每一盤香噴噴的蛋糕、披薩與五彩繽紛的糖果，都是用神奇的「分數」調配出來的喔！我們為<strong>國小二年級、三年級、四年級</strong>的你們，準備了 5 個神祕的烘焙修煉場。快點擊下方的魔法傳送門，跟著魔法小動物們一起破解關卡、收集星星，成為大名鼎鼎的特級魔法烘焙大師吧！
+        </p>
+      </div>
+
+      <!-- 讀題語音按鈕 -->
+      <button id="btn-tts-intro" class="tts-btn" title="朗讀魔法引言">
+        <span class="btn-icon">🔊</span>
+        <span class="btn-text">聽聽魔法引言</span>
+      </button>
+    </header>
+
+    <!-- 主體內容：遊戲選擇卡片格線 -->
+    <main class="portal-grid">
+
+      <!-- 烘焙屋 1.0 (二年級單位分數) -->
+      <article class="magic-card v1" id="card-v1">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-emoji">🧁</span>
+            <h2 class="card-title">分數魔法烘焙屋 1.0</h2>
+          </div>
+          <span class="grade-badge"><span class="badge-icon">🎒</span> 適合二年級</span>
+        </div>
+        <p class="card-desc">認識什麼是平分，動手切蛋糕與巧克力，感受幾分之一的單位分數魔法，並幫助貪吃熊比大小！</p>
+        
+        <!-- 卡片折疊詳細介紹 -->
+        <button class="drawer-toggle-btn" aria-expanded="false">
+          <span class="arrow-icon">▼</span> <span>查看關卡與內容</span>
+        </button>
+        <div class="card-drawer">
+          <div class="drawer-inner">
+            <div class="drawer-content-box">
+              <div class="info-item">
+                <div class="info-title">💡 學習焦點</div>
+                <div class="info-text">理解平分概念、認識「幾分之一」（單位分數）、比較分子是 1 的分數大小。</div>
+              </div>
+              <div class="info-item">
+                <div class="info-title">🎮 精采關卡</div>
+                <div class="info-text">「平分小偵探」尋找平分圖形、「點心魔法師」調配單位分數、「貪吃熊比大小」趣味天平。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 傳送按鈕 -->
+        <a href="2026_二年級數學：單位分數/index.html" class="portal-go-btn" id="btn-link-v1" target="_blank">
+          <span>進入烘焙屋 1.0</span> <span class="btn-arrow">➔</span>
+        </a>
+      </article>
+
+      <!-- 烘焙屋 2.0 (三年級上分數) -->
+      <article class="magic-card v2" id="card-v2">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-emoji">🍪</span>
+            <h2 class="card-title">分數魔法烘焙屋 2.0</h2>
+          </div>
+          <span class="grade-badge"><span class="badge-icon">🎒</span> 適合三年級</span>
+        </div>
+        <p class="card-desc">認識分母在 12 以內的真分數，並學習如何包裝一整盒糖果的離散量分數，控制輸送帶並在天平上比大小！</p>
+        
+        <!-- 卡片折疊詳細介紹 -->
+        <button class="drawer-toggle-btn" aria-expanded="false">
+          <span class="arrow-icon">▼</span> <span>查看關卡與內容</span>
+        </button>
+        <div class="card-drawer">
+          <div class="drawer-inner">
+            <div class="drawer-content-box">
+              <div class="info-item">
+                <div class="info-title">💡 學習焦點</div>
+                <div class="info-text">認識真分數（分母在 12 以內）、離散量分數（一盒甜點有幾個）、分數在數線上的定位。</div>
+              </div>
+              <div class="info-item">
+                <div class="info-title">🎮 精采關卡</div>
+                <div class="info-text">「平分魔法切切樂」作圖、「魔法甜點包裝盒」裝箱、「魔法點心輸送帶」數線擺放、「魔法天平比大小」。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 傳送按鈕 -->
+        <a href="2026_三年級上學期_數學：分數/index.html" class="portal-go-btn" id="btn-link-v2" target="_blank">
+          <span>進入烘焙屋 2.0</span> <span class="btn-arrow">➔</span>
+        </a>
+      </article>
+
+      <!-- 烘焙屋 3.0 (三年級下加減) -->
+      <article class="magic-card v3" id="card-v3">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-emoji">🍩</span>
+            <h2 class="card-title">分數魔法烘焙屋 3.0</h2>
+          </div>
+          <span class="grade-badge"><span class="badge-icon">🎒</span> 適合三年級</span>
+        </div>
+        <p class="card-desc">掌握分數的加法與減法魔法！幫助廚神調配完美的麵包原料包，並防範貪吃小老鼠偷吃點心！</p>
+        
+        <!-- 卡片折疊詳細介紹 -->
+        <button class="drawer-toggle-btn" aria-expanded="false">
+          <span class="arrow-icon">▼</span> <span>查看關卡與內容</span>
+        </button>
+        <div class="card-drawer">
+          <div class="drawer-inner">
+            <div class="drawer-content-box">
+              <div class="info-item">
+                <div class="info-title">💡 學習焦點</div>
+                <div class="info-text">同分母分數的加減法運算、理解「分母不變，只加減分子」守恆、整數 1 減分數。</div>
+              </div>
+              <div class="info-item">
+                <div class="info-title">🎮 精采關卡</div>
+                <div class="info-text">「魔法麵包拼拼樂」和1一樣大、「魔法吐司大烤爐」加法、「老鼠小偷的挑戰」減法、「神奇彩帶裝飾秀」1減分數。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 傳送按鈕 -->
+        <a href="2026_三年級下學期_數學：分數的加減/index.html" class="portal-go-btn" id="btn-link-v3" target="_blank">
+          <span>進入烘焙屋 3.0</span> <span class="btn-arrow">➔</span>
+        </a>
+      </article>
+
+      <!-- 烘焙屋 4.0 (四年級上進階) -->
+      <article class="magic-card v4" id="card-v4">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-emoji">🍞</span>
+            <h2 class="card-title">分數魔法烘焙屋 4.0</h2>
+          </div>
+          <span class="grade-badge"><span class="badge-icon">🎒</span> 適合四年級</span>
+        </div>
+        <p class="card-desc">解鎖真分數、假分數與帶分數的變身魔法，在魔法秤上進行複雜的帶分數加減，甚至在倍數烤箱中進行乘法！</p>
+        
+        <!-- 卡片折疊詳細介紹 -->
+        <button class="drawer-toggle-btn" aria-expanded="false">
+          <span class="arrow-icon">▼</span> <span>查看關卡與內容</span>
+        </button>
+        <div class="card-drawer">
+          <div class="drawer-inner">
+            <div class="drawer-content-box">
+              <div class="info-item">
+                <div class="info-title">💡 學習焦點</div>
+                <div class="info-text">認識假分數與帶分數並學會互換、同分母帶分數的加減（進退位）、分數乘以整數的乘法。</div>
+              </div>
+              <div class="info-item">
+                <div class="info-title">🎮 精采關卡</div>
+                <div class="info-text">「認識與互換魔法屋」、「分數比大小天平」、「同分母加減魔法秤」、「倍數烤箱魔法陣」乘法挑戰。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 傳送按鈕 -->
+        <a href="2026_四年級上學期_數學：分數/index.html" class="portal-go-btn" id="btn-link-v4" target="_blank">
+          <span>進入烘焙屋 4.0</span> <span class="btn-arrow">➔</span>
+        </a>
+      </article>
+
+      <!-- 烘焙屋 5.0 (四年級下等值) -->
+      <article class="magic-card v5" id="card-v5">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-emoji">🍰</span>
+            <h2 class="card-title">分數魔法烘焙屋 5.0</h2>
+          </div>
+          <span class="grade-badge"><span class="badge-icon">🎒</span> 適合四年級</span>
+        </div>
+        <p class="card-desc">探索大小相同卻長得不一樣的「等值分數」，在天平上調配神奇的乘除法約擴分藥水，並完成數線尋寶！</p>
+        
+        <!-- 卡片折疊詳細介紹 -->
+        <button class="drawer-toggle-btn" aria-expanded="false">
+          <span class="arrow-icon">▼</span> <span>查看關卡與內容</span>
+        </button>
+        <div class="card-drawer">
+          <div class="drawer-inner">
+            <div class="drawer-content-box">
+              <div class="info-item">
+                <div class="info-title">💡 學習焦點</div>
+                <div class="info-text">等值分數的定義、分子分母同時乘以或除以相同的數（分數大小不變）、分數與小數的互換、數線上的等值分數定位。</div>
+              </div>
+              <div class="info-item">
+                <div class="info-title">🎮 精采關卡</div>
+                <div class="info-text">「切蛋糕／分甜甜圈」自由探索、「等值披薩大配對」、「魔法糖果包裝員」分組、「等值變換天平」鍊金術、「數線跳跳尋寶記」。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 傳送按鈕 -->
+        <a href="2026_四年級下學期_數學：等值分數/index.html" class="portal-go-btn" id="btn-link-v5" target="_blank">
+          <span>進入烘焙屋 5.0</span> <span class="btn-arrow">➔</span>
+        </a>
+      </article>
+
+    </main>
+
+    <!-- 額外學習區：分數修煉成長路徑 -->
+    <section class="learning-path-section">
+      <div class="section-title-wrap">
+        <span class="section-title-icon">🧭</span>
+        <h2 class="section-title">分數魔法學習地圖</h2>
+      </div>
+      <div class="path-steps-container">
+        
+        <div class="path-step s1">
+          <span class="path-step-badge">第一步</span>
+          <h3 class="path-step-title">單位分數 (1.0)</h3>
+          <p class="path-step-desc">學會如何公平分蛋糕，認得什麼是平分，並知道幾分之一有多大！</p>
+        </div>
+        
+        <div class="path-step s2">
+          <span class="path-step-badge">第二步</span>
+          <h3 class="path-step-title">分數的認識 (2.0)</h3>
+          <p class="path-step-desc">認識除了 1 之外的分數，把一整盒糖果包裝起來，並在數線找出分數！</p>
+        </div>
+        
+        <div class="path-step s3">
+          <span class="path-step-badge">第三步</span>
+          <h3 class="path-step-title">分數的加減 (3.0)</h3>
+          <p class="path-step-desc">把很多片切好的蛋糕加在一起，或是減掉被小老鼠偷吃的分量！</p>
+        </div>
+        
+        <div class="path-step s4">
+          <span class="path-step-badge">第四步</span>
+          <h3 class="path-step-title">假/帶分數與分數的整數倍 (4.0)</h3>
+          <p class="path-step-desc">認識分子比分母大的分數，學會帶分數加減與分數的整數乘法！</p>
+        </div>
+        
+        <div class="path-step s5">
+          <span class="path-step-badge">第五步</span>
+          <h3 class="path-step-title">等值分數 (5.0)</h3>
+          <p class="path-step-desc">用乘法和除法藥水調配大小一樣的等值分數，並學會分數和小數互換！</p>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="portal-footer">
+      <p class="footer-slogan">🧁 快樂烘焙，分數學習真有趣！ 🍰</p>
+      <p>本系列網站內容係參考康軒版國小數學教材「分數」單元編製。</p>
+      <p>設計者：國立屏科實驗高級中等學校(國小部) 林敬修老師 與 Antigravity 共同創作</p>
+    </footer>
+
+  </div>
+
+  <!-- 引入專屬互動腳本 -->
+  <script src="portal_assets/js/portal.js"></script>
+</body>
+</html>
