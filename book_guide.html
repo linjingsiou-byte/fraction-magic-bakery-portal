@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三、四年級《分數魔法烘焙屋》親師生互動數學指南大合輯 — 林敬修老師</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --font-cover-title:    32pt;
+      --font-chapter-title:  20pt;
+      --font-section-title:  15pt;
+      --font-subsection:     13pt;
+      --font-normal:         12pt;
+      --font-caption:        11pt;
+
+      /* 亮色模式 - 溫暖烘焙系 */
+      --color-primary:    #7B3F00;
+      --color-secondary:  #C8860A;
+      --color-accent:     #E94E8A;
+      --color-accent-blue:#2E6EC8;
+      --color-bg:         #FDFAF5;
+      --color-bg-warm:    #FFF8EE;
+      --color-border:     #D4B896;
+      --color-text:       #2C1A0E;
+      --color-text-muted: #6B4C30;
+      --color-card-bg:    #FFFFFF;
+      --color-sidebar-bg: rgba(253,250,245,0.97);
+      --color-shadow:     rgba(123,63,0,0.09);
+
+      --tag-teacher: #1565C0;
+      --tag-parent:  #2E7D32;
+      --tag-student: #AD1457;
+      --tag-all:     #5D4037;
+    }
+
+    [data-theme="dark"] {
+      --color-primary:    #FFB74D;
+      --color-secondary:  #FFD54F;
+      --color-accent:     #FF4081;
+      --color-accent-blue:#64B5F6;
+      --color-bg:         #120A05;
+      --color-bg-warm:    #1E120A;
+      --color-border:     #4E342E;
+      --color-text:       #F5EBE6;
+      --color-text-muted: #D7CCC8;
+      --color-card-bg:    #1D1107;
+      --color-sidebar-bg: rgba(18,10,5,0.97);
+      --color-shadow:     rgba(0,0,0,0.45);
+
+      --tag-teacher: #90CAF9;
+      --tag-parent:  #A5D6A7;
+      --tag-student: #F48FB1;
+      --tag-all:     #BCAAA4;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
+      font-size: var(--font-normal);
+      line-height: 1.9;
+      color: var(--color-text);
+      background: var(--color-bg);
+      transition: background 0.3s, color 0.3s;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ============================================================
+       頂部 Header
+    ============================================================ */
+    .app-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--color-sidebar-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid var(--color-border);
+      padding: 10px 24px;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px var(--color-shadow);
+      flex-wrap: wrap; gap: 10px;
+    }
+
+    .header-logo {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      text-decoration: none;
+    }
+    .header-logo span { font-size: 26px; animation: float 2.5s ease-in-out infinite alternate; }
+    .header-logo h1 {
+      font-family: 'Fredoka', 'Noto Serif TC', serif;
+      font-size: 15pt; font-weight: 900; color: var(--color-primary);
+    }
+
+    @keyframes float { 0%{transform:translateY(0)} 100%{transform:translateY(-8px)} }
+
+    .header-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+
+    /* 受眾篩選頁籤 */
+    .audience-filter {
+      display:flex; background:var(--color-bg-warm);
+      border:1.5px solid var(--color-border); border-radius:100px; padding:3px;
+    }
+    .filter-btn {
+      border:none; background:none;
+      font-family:'Noto Sans TC',sans-serif;
+      font-size: 11pt; font-weight:700; color:var(--color-text-muted);
+      padding:6px 14px; border-radius:100px; cursor:pointer;
+      display:flex; align-items:center; gap:5px; transition:all .2s;
+    }
+    .filter-btn.active {
+      background:var(--color-primary); color:#fff;
+      box-shadow:0 2px 8px var(--color-shadow);
+    }
+    .filter-btn:hover:not(.active) { background:var(--color-border); }
+
+    /* 深色模式按鈕 */
+    .theme-btn {
+      border:1.5px solid var(--color-border); background:var(--color-card-bg);
+      color:var(--color-text); font-family:'Noto Sans TC',sans-serif;
+      font-size: 11pt; font-weight:700; padding:7px 14px; border-radius:100px;
+      cursor:pointer; display:flex; align-items:center; gap:5px; transition:all .2s;
+    }
+    .theme-btn:hover { background:var(--color-bg-warm); }
+
+    /* ============================================================
+       主佈局：側邊欄 + 內容區
+    ============================================================ */
+    .main-layout {
+      display:flex; flex:1; max-width:1320px;
+      margin:0 auto; width:100%; position:relative;
+    }
+
+    /* 左側側邊欄 */
+    .sidebar {
+      width:272px; flex-shrink:0;
+      position:sticky; top:64px;
+      height:calc(100vh - 64px);
+      border-right:2px solid var(--color-border);
+      padding:28px 14px; overflow-y:auto;
+      background:var(--color-bg);
+      scrollbar-width:thin;
+    }
+    .sidebar-title {
+      font-family:'Noto Serif TC',serif;
+      font-size: var(--font-subsection); font-weight:900;
+      color:var(--color-primary); margin-bottom:18px;
+      padding-left:8px; border-left:4px solid var(--color-secondary);
+    }
+    .sidebar-section-label {
+      font-family:'Noto Sans TC',sans-serif;
+      font-size:10pt; font-weight:700; color:var(--color-text-muted);
+      letter-spacing:2px; padding:12px 10px 4px;
+    }
+    .sidebar-menu { list-style:none; }
+    .sidebar-menu li { margin-bottom:3px; }
+    .sidebar-menu a {
+      text-decoration:none; color:var(--color-text-muted);
+      font-family:'Noto Sans TC',sans-serif;
+      font-size: 11pt; font-weight:500;
+      display:flex; align-items:center; gap:8px;
+      padding:7px 10px; border-radius:8px; transition:all .2s;
+    }
+    .sidebar-menu a:hover, .sidebar-menu a.active {
+      background:var(--color-bg-warm); color:var(--color-primary); font-weight:700;
+    }
+    .sidebar-menu a.active {
+      border-left:3px solid var(--color-secondary);
+      border-radius:0 8px 8px 0;
+    }
+
+    /* 右側主內容 */
+    .content-area {
+      flex:1; padding:40px 48px 80px;
+      max-width:880px; overflow-x:hidden;
+    }
+
+    /* ============================================================
+       封面區塊
+    ============================================================ */
+    .cover-section {
+      min-height:75vh; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; text-align:center;
+      background:linear-gradient(160deg,var(--color-bg-warm) 0%,var(--color-card-bg) 100%);
+      border:2px solid var(--color-border); border-radius:24px;
+      padding:60px 40px; margin-bottom:56px;
+      box-shadow:0 8px 32px var(--color-shadow);
+      position:relative; overflow:hidden;
+    }
+    .cover-section::before {
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(circle at 20% 20%,rgba(200,134,10,.07),transparent 50%),
+                 radial-gradient(circle at 80% 80%,rgba(233,78,138,.05),transparent 50%);
+      pointer-events:none;
+    }
+    .cover-emoji { font-size:60px; margin-bottom:20px; animation:float 3s ease-in-out infinite alternate; }
+    .cover-series-label {
+      font-family:'Noto Sans TC',sans-serif; font-size:var(--font-caption);
+      font-weight:700; color:var(--color-text-muted); letter-spacing:4px;
+      border:1.5px solid var(--color-border); padding:4px 18px;
+      border-radius:100px; margin-bottom:18px; display:inline-block;
+    }
+    .cover-title {
+      font-family:'Noto Serif TC',serif; font-size:var(--font-cover-title);
+      font-weight:900; color:var(--color-primary); line-height:1.3; margin-bottom:12px;
+    }
+    .cover-subtitle {
+      font-family:'Noto Serif TC',serif; font-size:18pt;
+      font-weight:600; color:var(--color-secondary); margin-bottom:28px;
+    }
+    .cover-tagline {
+      font-size:var(--font-normal); color:var(--color-text-muted);
+      max-width:520px; line-height:2; margin-bottom:32px;
+    }
+    .cover-badges { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:36px; }
+    .cover-badge {
+      display:flex; align-items:center; gap:7px;
+      padding:8px 18px; border-radius:100px;
+      font-family:'Noto Sans TC',sans-serif;
+      font-size:var(--font-caption); font-weight:700; color:white;
+    }
+    .badge-teacher { background:var(--tag-teacher); }
+    .badge-parent  { background:var(--tag-parent); }
+    .badge-student { background:var(--tag-student); }
+    .cover-meta {
+      font-family:'Noto Sans TC',sans-serif; font-size:var(--font-caption);
+      color:var(--color-text-muted);
+      border-top:1.5px solid var(--color-border); padding-top:22px;
+      max-width:520px; line-height:2;
+    }
+
+    /* ============================================================
+       章節通用樣式
+    ============================================================ */
+    .chapter {
+      padding:56px 0 32px;
+      border-bottom:2px dashed var(--color-border);
+      scroll-margin-top:80px;
+    }
+    .chapter:last-child { border-bottom:none; }
+
+    .chapter-header {
+      display:flex; align-items:flex-start; gap:18px; margin-bottom:32px;
+    }
+    .chapter-number {
+      font-family:'Fredoka',sans-serif; font-size:40pt;
+      font-weight:700; color:var(--color-secondary); line-height:1;
+    }
+    .chapter-title-wrap { flex:1; }
+    .chapter-label {
+      font-family:'Noto Sans TC',sans-serif; font-size:11pt;
+      font-weight:700; color:var(--color-text-muted);
+      letter-spacing:2px; margin-bottom:4px;
+    }
+    .chapter-title {
+      font-family:'Noto Serif TC',serif; font-size:var(--font-chapter-title);
+      font-weight:900; color:var(--color-primary); line-height:1.3;
+    }
+    .for-tag {
+      display:inline-flex; align-items:center; gap:6px;
+      font-family:'Noto Sans TC',sans-serif; font-size:11pt;
+      font-weight:700; color:white; padding:4px 14px;
+      border-radius:100px; margin-top:10px;
+    }
+    .for-all     { background:var(--tag-all); }
+    .for-teacher { background:var(--tag-teacher); }
+    .for-parent  { background:var(--tag-parent); }
+    .for-student { background:var(--tag-student); }
+    .for-teacher-parent { background:linear-gradient(90deg,var(--tag-teacher),var(--tag-parent)); }
+
+    /* 段落 / 清單 */
+    p { font-size:var(--font-normal); margin-bottom:16px; line-height:1.95; }
+    ul,ol { font-size:var(--font-normal); padding-left:28px; margin-bottom:16px; }
+    li { margin-bottom:8px; line-height:1.85; }
+    strong { color:var(--color-primary); }
+
+    /* 節標題 */
+    .section-title {
+      font-family:'Noto Serif TC',serif; font-size:var(--font-section-title);
+      font-weight:700; color:var(--color-primary);
+      margin:40px 0 16px; padding-left:14px;
+      border-left:5px solid var(--color-secondary);
+    }
+    .subsection-title {
+      font-family:'Noto Sans TC',sans-serif; font-size:var(--font-subsection);
+      font-weight:700; color:var(--color-primary); margin:26px 0 10px;
+    }
+
+    /* ============================================================
+       提示框
+    ============================================================ */
+    .tip-box {
+      background:var(--color-bg-warm); border:2px solid var(--color-border);
+      border-left:6px solid var(--color-secondary);
+      border-radius:0 16px 16px 0; padding:18px 22px; margin:22px 0;
+      box-shadow:2px 4px 12px var(--color-shadow); transition:transform .2s;
+    }
+    .tip-box:hover { transform:translateX(4px); }
+    .tip-box.teacher { border-left-color:var(--tag-teacher); }
+    .tip-box.parent  { border-left-color:var(--tag-parent); }
+    .tip-box.student { border-left-color:var(--tag-student); }
+    .tip-box.warning { border-left-color:#C62828; background:#FFF5F5; }
+
+    .tip-box-label {
+      font-family:'Noto Sans TC',sans-serif; font-size:11pt;
+      font-weight:700; margin-bottom:7px;
+      display:flex; align-items:center; gap:6px;
+      color:var(--color-text-muted);
+    }
+    .tip-box.teacher .tip-box-label { color:var(--tag-teacher); }
+    .tip-box.parent  .tip-box-label { color:var(--tag-parent); }
+    .tip-box.student .tip-box-label { color:var(--tag-student); }
+
+    /* ============================================================
+       關卡卡片
+    ============================================================ */
+    .level-card {
+      background:var(--color-card-bg); border:2px solid var(--color-border);
+      border-radius:20px; padding:26px 28px; margin:22px 0;
+      box-shadow:0 4px 16px var(--color-shadow); transition:all .3s;
+    }
+    .level-card:hover {
+      transform:translateY(-4px);
+      box-shadow:0 10px 28px var(--color-shadow);
+      border-color:var(--color-secondary);
+    }
+    .level-card-header {
+      display:flex; align-items:center; gap:14px; margin-bottom:14px;
+      border-bottom:1.5px solid var(--color-border); padding-bottom:12px;
+    }
+    .level-badge {
+      font-family:'Fredoka','Noto Sans TC',sans-serif; font-size:11pt;
+      font-weight:700; color:white; padding:4px 14px;
+      border-radius:100px; background:var(--color-secondary);
+    }
+    .level-card-title {
+      font-family:'Noto Serif TC',serif; font-size:var(--font-subsection);
+      font-weight:900; color:var(--color-primary);
+    }
+    .level-emoji { font-size:26px; margin-left:auto; }
+    .level-card p { font-size:var(--font-normal); margin-bottom:10px; }
+    .level-card-tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .skill-tag {
+      font-family:'Noto Sans TC',sans-serif; font-size:11pt; font-weight:500;
+      padding:3px 12px; border-radius:100px; border:1.5px solid currentColor;
+    }
+    .skill-tag.math    { color:var(--tag-teacher); }
+    .skill-tag.play    { color:var(--tag-student); }
+    .skill-tag.concept { color:var(--color-secondary); }
+
+    /* ============================================================
+       受眾專屬區塊
+    ============================================================ */
+    .audience-section {
+      border:1.5px solid var(--color-border); border-radius:16px;
+      overflow:hidden; margin:18px 0;
+      background:var(--color-card-bg); box-shadow:0 2px 8px var(--color-shadow);
+    }
+    .audience-section-header {
+      padding:11px 18px; display:flex; align-items:center; gap:10px;
+      font-family:'Noto Serif TC',serif; font-size:12pt; font-weight:700;
+    }
+    .audience-section-header.teacher { background:#E3F2FD; color:#1565C0; }
+    .audience-section-header.parent  { background:#E8F5E9; color:#2E7D32; }
+    .audience-section-header.student { background:#FCE4EC; color:#C2185B; }
+    [data-theme="dark"] .audience-section-header.teacher { background:#0D3C66; color:#90CAF9; }
+    [data-theme="dark"] .audience-section-header.parent  { background:#1B4D22; color:#A5D6A7; }
+    [data-theme="dark"] .audience-section-header.student { background:#5C0E2F; color:#F48FB1; }
+    .audience-section-body { padding:16px 20px; font-size:var(--font-normal); }
+
+    /* ============================================================
+       重要提示框
+    ============================================================ */
+    .important-box {
+      background:#FFF3E0; border:2px solid #FFA000;
+      border-radius:12px; padding:16px 20px; margin:20px 0;
+    }
+    [data-theme="dark"] .important-box { background:#2E1800; border-color:#E65100; }
+    .important-box-title {
+      font-family:'Noto Sans TC',sans-serif; font-size:var(--font-subsection);
+      font-weight:700; color:#E65100; margin-bottom:8px;
+      display:flex; align-items:center; gap:8px;
+    }
+
+    /* ============================================================
+       說數學咒語卡
+    ============================================================ */
+    .speak-math-card {
+      background:linear-gradient(135deg,var(--color-bg-warm),var(--color-card-bg));
+      border:3px dashed var(--color-secondary); border-radius:18px;
+      padding:28px 24px 20px; margin:24px 0; position:relative;
+      box-shadow:4px 4px 16px var(--color-shadow);
+    }
+    .speak-math-card::before {
+      content:'🗣️ 說數學魔法咒語'; position:absolute; top:-14px; left:18px;
+      background:var(--color-secondary); color:white;
+      font-family:'Noto Sans TC',sans-serif; font-weight:700; font-size:11pt;
+      padding:2px 14px; border-radius:100px;
+    }
+    .speak-math-text {
+      font-size:13pt; font-weight:700; color:var(--color-primary);
+      text-align:center; line-height:2; padding:8px 0;
+    }
+
+    /* ============================================================
+       網頁預覽卡片
+    ============================================================ */
+    .web-preview-card {
+      background:var(--color-card-bg); border:2px solid var(--color-border);
+      border-radius:20px; overflow:hidden; margin:26px 0;
+      box-shadow:0 8px 24px var(--color-shadow);
+    }
+    .web-preview-header {
+      padding:20px 24px; color:white;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .web-preview-header.v40 { background:linear-gradient(135deg,#3D1F00,#C8860A); }
+    .web-preview-header.v50 { background:linear-gradient(135deg,#1A237E,#7B1FA2); }
+    .web-preview-header h3 {
+      font-family:'Fredoka','Noto Serif TC',serif; font-size:16pt; font-weight:700;
+    }
+    .web-preview-header p { font-size:var(--font-caption); opacity:.85; margin-bottom:0; }
+    .web-preview-body { padding:22px 26px; }
+    .version-chip {
+      font-family:'Fredoka',sans-serif; font-size:11pt; font-weight:700;
+      background:rgba(255,255,255,.25); color:white; padding:4px 14px;
+      border-radius:100px; border:1.5px solid rgba(255,255,255,.4);
+    }
+
+    /* ============================================================
+       流程圖
+    ============================================================ */
+    .flow-diagram {
+      display:flex; align-items:center; justify-content:center;
+      gap:10px; flex-wrap:wrap; margin:22px 0;
+    }
+    .flow-step {
+      background:var(--color-bg-warm); border:2px solid var(--color-border);
+      border-radius:12px; padding:12px 18px;
+      font-family:'Noto Sans TC',sans-serif; font-size:11pt;
+      font-weight:700; color:var(--color-primary); text-align:center;
+      min-width:130px; box-shadow:2px 2px 8px var(--color-shadow);
+    }
+    .flow-arrow {
+      font-size:22px; color:var(--color-secondary);
+      animation:pulse 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes pulse { 0%{transform:scale(1);opacity:.6} 100%{transform:scale(1.15);opacity:1} }
+
+    /* ============================================================
+       引用框
+    ============================================================ */
+    .quote-block {
+      border-left:5px solid var(--color-accent); padding:14px 22px;
+      margin:20px 0; background:var(--color-bg-warm);
+      border-radius:0 12px 12px 0; font-style:italic;
+      color:var(--color-text-muted); font-size:var(--font-normal);
+    }
+
+    /* ============================================================
+       分隔線
+    ============================================================ */
+    .divider-spark {
+      text-align:center; font-size:22px; letter-spacing:12px;
+      margin:36px 0; opacity:.5; color:var(--color-secondary);
+    }
+
+    /* ============================================================
+       情境卡片
+    ============================================================ */
+    .scenario-card {
+      background:var(--color-card-bg); border:2px solid var(--color-border);
+      border-left:6px solid var(--tag-teacher); border-radius:0 14px 14px 0;
+      padding:20px 22px; margin:18px 0;
+      box-shadow:0 2px 10px var(--color-shadow);
+    }
+    .scenario-title {
+      font-family:'Noto Sans TC',sans-serif; font-size:var(--font-subsection);
+      font-weight:700; color:var(--tag-teacher); margin-bottom:10px;
+      display:flex; align-items:center; gap:8px;
+    }
+
+    /* ============================================================
+       雙欄對照
+    ============================================================ */
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:18px 0; }
+    .two-col-item {
+      background:var(--color-card-bg); border:2px solid var(--color-border);
+      border-radius:14px; padding:18px 20px;
+      box-shadow:0 2px 8px var(--color-shadow);
+    }
+    .two-col-item h5 {
+      font-family:'Noto Serif TC',serif; font-size:var(--font-subsection);
+      font-weight:700; color:var(--color-primary); margin-bottom:8px;
+    }
+
+    /* ============================================================
+       表格
+    ============================================================ */
+    table {
+      width:100%; border-collapse:collapse; margin:22px 0;
+      box-shadow:0 4px 14px var(--color-shadow);
+      border-radius:12px; overflow:hidden;
+    }
+    th {
+      background:var(--color-primary); color:white;
+      font-family:'Noto Sans TC',sans-serif; font-size:11pt; font-weight:700;
+      padding:13px 16px; text-align:left;
+    }
+    td {
+      padding:11px 16px; border-bottom:1px solid var(--color-border);
+      font-size:var(--font-normal); vertical-align:top;
+      background:var(--color-card-bg);
+    }
+    tr:nth-child(even) td { background:var(--color-bg-warm); }
+    tr:last-child td { border-bottom:none; }
+
+    /* ============================================================
+       步驟清單
+    ============================================================ */
+    .steps { counter-reset:step; list-style:none; padding-left:0; }
+    .steps li {
+      counter-increment:step; display:flex; gap:14px;
+      align-items:flex-start; margin-bottom:16px;
+      padding:14px 16px; background:var(--color-bg-warm);
+      border-radius:12px; font-size:var(--font-normal);
+    }
+    .steps li::before {
+      content:counter(step);
+      font-family:'Fredoka',sans-serif; font-size:16pt; font-weight:700;
+      color:white; background:var(--color-secondary);
+      min-width:36px; height:36px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+
+    /* ============================================================
+       數學分數顯示
+    ============================================================ */
+    .math-fraction {
+      display:inline-flex; flex-direction:column; align-items:center;
+      font-family:'Noto Serif TC',serif; font-size:13pt; font-weight:700;
+      line-height:1.2; margin:0 5px; vertical-align:middle;
+    }
+    .frac-bar { width:100%; height:2px; background:currentColor; margin:2px 0; }
+
+    /* ============================================================
+       附錄 Q&A
+    ============================================================ */
+    .qa-item {
+      margin-bottom:24px; background:var(--color-card-bg);
+      border:1.5px solid var(--color-border); border-radius:14px; overflow:hidden;
+      box-shadow:0 2px 8px var(--color-shadow);
+    }
+    .qa-question {
+      background:var(--color-bg-warm); padding:13px 18px;
+      font-family:'Noto Serif TC',serif; font-size:var(--font-normal);
+      font-weight:700; color:var(--color-primary);
+      border-bottom:1.5px solid var(--color-border);
+    }
+    .qa-answer { padding:14px 18px; font-size:var(--font-normal); line-height:1.9; }
+
+    /* ============================================================
+       學生攻略大字版
+    ============================================================ */
+    .student-tip {
+      background:linear-gradient(135deg,var(--color-bg-warm),var(--color-card-bg));
+      border:2px solid var(--color-border); border-radius:18px;
+      padding:20px 24px; margin:18px 0;
+      box-shadow:0 4px 12px var(--color-shadow);
+    }
+    .student-tip-title {
+      font-family:'Fredoka','Noto Sans TC',sans-serif; font-size:15pt;
+      font-weight:700; color:var(--color-primary); margin-bottom:10px;
+      display:flex; align-items:center; gap:8px;
+    }
+    .student-tip p, .student-tip ul, .student-tip li { font-size:13pt; line-height:2.1; }
+
+    /* ============================================================
+       動態受眾篩選
+    ============================================================ */
+    body.filter-teacher [data-audience]:not([data-audience*="teacher"]):not([data-audience="all"]) {
+      display:none !important;
+    }
+    body.filter-parent [data-audience]:not([data-audience*="parent"]):not([data-audience="all"]) {
+      display:none !important;
+    }
+    body.filter-student [data-audience]:not([data-audience*="student"]):not([data-audience="all"]) {
+      display:none !important;
+    }
+
+    /* ============================================================
+       頁尾
+    ============================================================ */
+    .app-footer {
+      background:var(--color-bg-warm); border-top:2px solid var(--color-border);
+      padding:36px 24px; text-align:center;
+      font-family:'Noto Sans TC',sans-serif;
+      font-size:var(--font-caption); color:var(--color-text-muted); line-height:2.2;
+    }
+
+    /* ============================================================
+       目錄
+    ============================================================ */
+    .toc { padding:0 0 48px; border-bottom:2px dashed var(--color-border); }
+    .toc-title {
+      font-family:'Noto Serif TC',serif; font-size:var(--font-chapter-title);
+      font-weight:900; color:var(--color-primary); margin-bottom:28px;
+    }
+    .toc-list { list-style:none; }
+    .toc-list li { border-bottom:1px dotted var(--color-border); }
+    .toc-list a {
+      text-decoration:none; color:var(--color-text);
+      font-size:var(--font-normal); display:flex;
+      align-items:baseline; gap:8px; padding:9px 4px; transition:color .2s;
+    }
+    .toc-list a:hover { color:var(--color-accent); }
+    .toc-num {
+      font-family:'Fredoka',sans-serif; font-size:14pt;
+      font-weight:600; color:var(--color-secondary); min-width:64px;
+    }
+    .toc-tag { margin-left:auto; font-size:11pt; opacity:.65; }
+
+    /* ============================================================
+       列印樣式
+    ============================================================ */
+    @media print {
+      .app-header, .sidebar, .app-footer { display:none; }
+      .content-area { padding:0; }
+      .main-layout { display:block; }
+      .chapter { break-inside:avoid-page; }
+      .level-card { break-inside:avoid; }
+    }
+
+    /* ============================================================
+       響應式
+    ============================================================ */
+    @media (max-width:900px) {
+      .main-layout { flex-direction:column; }
+      .sidebar {
+        width:100%; height:auto; position:static;
+        border-right:none; border-bottom:2px solid var(--color-border);
+        padding:14px 20px;
+      }
+      .sidebar-menu {
+        display:flex; overflow-x:auto; gap:6px; padding-bottom:6px;
+        scrollbar-width:none;
+      }
+      .sidebar-menu li { margin-bottom:0; }
+      .sidebar-menu a { white-space:nowrap; }
+      .content-area { padding:32px 22px 60px; }
+    }
+    @media (max-width:600px) {
+      .cover-title { font-size:24pt; }
+      .cover-subtitle { font-size:14pt; }
+      .two-col { grid-template-columns:1fr; }
+      .flow-diagram { flex-direction:column; }
+      .header-controls { justify-content:center; width:100%; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ========================================================
+     頂部 Header
+======================================================== -->
+<header class="app-header">
+  <a class="header-logo" href="#cover">
+    <span>🧁</span>
+    <h1>分數魔法烘焙屋 指南書</h1>
+  </a>
+
+  <div class="header-controls">
+    <!-- 受眾篩選 -->
+    <div class="audience-filter" role="group" aria-label="受眾篩選">
+      <button class="filter-btn active" id="filter-all"     onclick="setFilter('all')">👥 全部</button>
+      <button class="filter-btn"        id="filter-teacher" onclick="setFilter('teacher')">📚 老師</button>
+      <button class="filter-btn"        id="filter-parent"  onclick="setFilter('parent')">👨‍👩‍👧 家長</button>
+      <button class="filter-btn"        id="filter-student" onclick="setFilter('student')">🌟 學生</button>
+    </div>
+    <!-- 深色模式 -->
+    <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">🌙 深色模式</button>
+  </div>
+</header>
+
+<!-- ========================================================
+     主體佈局
+======================================================== -->
+<div class="main-layout">
+
+  <!-- 左側側邊欄 -->
+  <nav class="sidebar" aria-label="章節導覽">
+    <div class="sidebar-title">📋 章節目錄</div>
+    <div class="sidebar-section-label">總覽</div>
+    <ul class="sidebar-menu">
+      <li><a href="#cover">🏠 封面</a></li>
+      <li><a href="#toc">📋 目錄</a></li>
+      <li><a href="#preface">✦ 序言</a></li>
+    </ul>
+    <div class="sidebar-section-label">內容章節</div>
+    <ul class="sidebar-menu">
+      <li><a href="#chapter1">第一章 什麼是烘焙屋？</a></li>
+      <li><a href="#chapter2">第二章 4.0 上學期攻略</a></li>
+      <li><a href="#chapter3">第三章 5.0 下學期攻略</a></li>
+      <li><a href="#chapter4">第四章 老師指引</a></li>
+      <li><a href="#chapter5">第五章 家長攻略</a></li>
+      <li><a href="#chapter6">第六章 學生攻略</a></li>
+      <li><a href="#appendix">附錄 Q&amp;A</a></li>
+    </ul>
+  </nav>
+
+  <!-- 右側內容區 -->
+  <main class="content-area">
+
+    <!-- ======================================================
+         封面
+    ====================================================== -->
+    <section class="cover-section" id="cover">
+      <div class="cover-emoji">🧙‍♂️🧁🍰🏆🍩</div>
+      <div class="cover-series-label">互動數學教材使用指南書</div>
+      <h1 class="cover-title">分數魔法烘焙屋</h1>
+      <p class="cover-subtitle">三、四年級 親師生互動數學指南大合輯</p>
+      <p class="cover-tagline">
+        一本涵蓋「三、四年級上下學期分數」的完整互動網頁使用說明，<br>
+        讓老師輕鬆教、家長有效陪、學生快樂學！
+      </p>
+      <div class="cover-badges">
+        <span class="cover-badge badge-teacher">📚 國小老師</span>
+        <span class="cover-badge badge-parent">👨‍👩‍👧 學生家長</span>
+        <span class="cover-badge badge-student">🌟 三四年級同學</span>
+      </div>
+      <div class="cover-meta">
+        <p>本書介紹之互動網頁：</p>
+        <p>🍞 <strong>分數魔法烘焙屋 4.0</strong>（四年級上學期）</p>
+        <p>🧁 <strong>分數魔法烘焙屋 5.0</strong>（四年級下學期）</p>
+        <br>
+        <p>內容參考：康軒版國小三、四年級數學「分數」單元</p>
+        <p>設計者：國立屏科實驗高級中等學校（國小部）林敬修老師 與 Antigravity 共同創作</p>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         目錄
+    ====================================================== -->
+    <section class="toc" id="toc">
+      <h2 class="toc-title">📋 目錄</h2>
+      <ul class="toc-list">
+        <li><a href="#preface"><span class="toc-num">序言</span><span>這本書怎麼使用？</span><span class="toc-tag">👥 全體</span></a></li>
+        <li><a href="#chapter1"><span class="toc-num">第一章</span><span>什麼是「分數魔法烘焙屋」？</span><span class="toc-tag">👥 全體</span></a></li>
+        <li><a href="#chapter2"><span class="toc-num">第二章</span><span>4.0 四年級上學期完整攻略</span><span class="toc-tag">📚🏠</span></a></li>
+        <li><a href="#chapter3"><span class="toc-num">第三章</span><span>5.0 四年級下學期完整攻略</span><span class="toc-tag">📚🏠</span></a></li>
+        <li><a href="#chapter4"><span class="toc-num">第四章</span><span>老師的教學應用指引</span><span class="toc-tag">📚 老師</span></a></li>
+        <li><a href="#chapter5"><span class="toc-num">第五章</span><span>家長的陪學攻略</span><span class="toc-tag">🏠 家長</span></a></li>
+        <li><a href="#chapter6"><span class="toc-num">第六章</span><span>給小朋友的自學攻略</span><span class="toc-tag">🌟 學生</span></a></li>
+        <li><a href="#appendix"><span class="toc-num">附錄</span><span>數學概念對照表・常見問題 Q&amp;A</span><span class="toc-tag">👥 全體</span></a></li>
+      </ul>
+    </section>
+
+    <!-- ======================================================
+         序言
+    ====================================================== -->
+    <section class="chapter" id="preface" data-audience="all">
+      <div class="chapter-header">
+        <div class="chapter-number">✦</div>
+        <div class="chapter-title-wrap">
+          <div class="chapter-label">Preface / 序言</div>
+          <h2 class="chapter-title">這本書怎麼使用？</h2>
+          <span class="for-tag for-all">👥 全體讀者</span>
+        </div>
+      </div>
+
+      <p>歡迎來到「分數魔法烘焙屋」的世界！這本指南書有一個很簡單的目標：讓<strong>國小老師、學生家長、以及三四年級同學</strong>，都能看懂這兩個互動網頁、享受其中，並且真正學到分數的概念。</p>
+
+      <p>這本書分為三條閱讀路線，你可以選擇最適合你的方式，也可以使用頂部的「受眾篩選」按鈕，只顯示適合你的章節：</p>
+
+      <div class="two-col">
+        <div class="two-col-item">
+          <h5>📚 如果你是老師</h5>
+          <p>建議先閱讀<strong>第一章</strong>（整體介紹），再直接跳到<strong>第二、三章</strong>（關卡詳解）和<strong>第四章</strong>（教學應用指引）。</p>
+        </div>
+        <div class="two-col-item">
+          <h5>👨‍👩‍👧 如果你是家長</h5>
+          <p>建議閱讀<strong>第一章</strong>入門，再搭配<strong>第二、三章</strong>了解遊戲內容，最後參考<strong>第五章</strong>的陪學建議。</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="two-col-item">
+          <h5>🌟 如果你是三四年級同學</h5>
+          <p>可以先看<strong>第六章</strong>的小朋友攻略！如果想知道更多，再翻到第二、三章看每個關卡的說明喔。</p>
+        </div>
+        <div class="two-col-item">
+          <h5>🤔 如果有問題</h5>
+          <p>翻到最後的<strong>附錄</strong>，有「數學概念對照表」和「常見問題 Q&amp;A」，可以幫你快速找到答案！</p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-box-label">📖 閱讀提示</div>
+        使用頂部的「受眾篩選」按鈕，可以快速切換只顯示適合你角色的內容章節。
+        <span style="color:var(--tag-teacher);font-weight:700">■ 藍色框 = 老師專屬</span>、
+        <span style="color:var(--tag-parent);font-weight:700">■ 綠色框 = 家長專屬</span>、
+        <span style="color:var(--tag-student);font-weight:700">■ 粉色框 = 學生專屬</span>。
+      </div>
+
+      <div class="divider-spark">🧁 · 🍰 · 🍩</div>
+    </section>
+
+    <!-- ======================================================
+         第一章
+    ====================================================== -->
+    <section class="chapter" id="chapter1" data-audience="all">
+      <div class="chapter-header">
+        <div class="chapter-number">1</div>
+        <div class="chapter-title-wrap">
+          <div class="chapter-label">Chapter 1 / 第一章</div>
+          <h2 class="chapter-title">什麼是「分數魔法烘焙屋」？</h2>
+          <span class="for-tag for-all">👥 全體讀者（適合親子共讀）</span>
+        </div>
+      </div>
+
+      <h3 class="section-title">1-1 緣起：分數，為什麼讓孩子頭痛？</h3>
+      <p>在台灣的國小數學學習中，<strong>分數</strong>是許多孩子開始感到「數學變難」的關鍵時刻。從三年級初識分數、四年級上學期大量運算，一路到四年級下學期的等值分數，這條學習路線跨越了整整兩年。</p>
+      <p>研究發現，孩子在學分數時常見幾個「迷思概念」：</p>
+      <ul>
+        <li><strong>數字越大，分數越大</strong>（誤以為 <span class="math-fraction"><span>5</span><span class="frac-bar"></span><span>8</span></span> 一定比 <span class="math-fraction"><span>3</span><span class="frac-bar"></span><span>4</span></span> 大）</li>
+        <li><strong>分子分母可以分開加減</strong>（如把 <span class="math-fraction"><span>1</span><span class="frac-bar"></span><span>2</span></span>+<span class="math-fraction"><span>1</span><span class="frac-bar"></span><span>3</span></span> 算成 <span class="math-fraction"><span>2</span><span class="frac-bar"></span><span>5</span></span>）</li>
+        <li><strong>等值分數「看起來不一樣就一定不相等」</strong></li>
+      </ul>
+      <p>這些迷思難以單靠黑板教學或紙本練習來糾正，因為孩子需要<strong>「動手操作、看見變化、立即得到回饋」</strong>的學習體驗。這正是「分數魔法烘焙屋」誕生的初心。</p>
+
+      <h3 class="section-title">1-2 網頁簡介：兩個版本，一個世界</h3>
+
+      <div class="web-preview-card">
+        <div class="web-preview-header v40">
+          <div>
+            <h3>🍞 分數魔法烘焙屋 4.0</h3>
+            <p>四年級上學期 — 認識分數・比大小・加減・整數倍</p>
+          </div>
+          <span class="version-chip">Ver 4.0</span>
+        </div>
+        <div class="web-preview-body">
+          <p>對應課程：康軒版四年級上學期「分數」單元。孩子在這裡化身為<strong>魔法烘焙師</strong>，透過四大關卡，從認識各種分數種類，到學會比大小、計算同分母加減，最後挑戰分數的整數倍運算。</p>
+          <p><strong>主要學習目標：</strong>真分數／假分數／帶分數互換、分數比大小、同分母加減法（含進位借位）、分數乘以整數。</p>
+        </div>
+      </div>
+
+      <div class="web-preview-card">
+        <div class="web-preview-header v50">
+          <div>
+            <h3>🧁 分數魔法烘焙屋 5.0</h3>
+            <p>四年級下學期 — 等值分數・切分・包裝・數線探索</p>
+          </div>
+          <span class="version-chip">Ver 5.0</span>
+        </div>
+        <div class="web-preview-body">
+          <p>對應課程：康軒版四年級下學期「等值分數」單元。孩子不僅玩遊戲，還能在<strong>探索區</strong>自由切蛋糕、分甜甜圈，親眼觀察等值分數「雖然數字不同，但分量一樣」的神奇現象。</p>
+          <p><strong>主要學習目標：</strong>等值分數的意義與生成、連續量與離散量的等值操作、分子分母同乘除規律、分數與小數的互換及數線定位。</p>
+        </div>
+      </div>
+
+      <h3 class="section-title">1-3 三大設計特色</h3>
+      <div class="level-card">
+        <div class="level-card-header"><span class="level-emoji">🎮</span><h4 class="level-card-title">遊戲化學習，讓孩子自願練習</h4></div>
+        <p>每個關卡都有<strong>星星獎勵機制</strong>（每關最高3顆星），完成題目即時得分，讓孩子有成就感。<strong>雙人對決模式</strong>讓兄弟姊妹、同桌同學可以同屏競速，自然形成練習動機，不需要大人催促。</p>
+      </div>
+      <div class="level-card">
+        <div class="level-card-header"><span class="level-emoji">👀</span><h4 class="level-card-title">視覺化回饋，讓錯誤變成學習機會</h4></div>
+        <p>答錯時，網頁不只說「答錯了」，而是：4.0 中比大小答錯會<strong>顯示半透明重疊比對</strong>讓孩子看見差距；5.0 的天平關卡中，選錯倍數會看到天平真實傾斜，讓孩子自己「看到」錯誤在哪裡。</p>
+      </div>
+      <div class="level-card">
+        <div class="level-card-header"><span class="level-emoji">🗣️</span><h4 class="level-card-title">語音讀題功能，支援多元學習者</h4></div>
+        <p>每道題目旁都有「<strong>🔊 讀題</strong>」按鈕，也可以開啟「自動讀題」模式。這對識字量較少的孩子、視覺疲勞的學習者，以及需要多感官刺激的孩子非常有幫助。</p>
+      </div>
+
+      <div class="divider-spark">✨ · 🍰 · ✨</div>
+    </section>
+
+    <!-- ======================================================
+         第二章：4.0 詳解
+    ====================================================== -->
+    <section class="chapter" id="chapter2" data-audience="teacher parent">
+      <div class="chapter-header">
+        <div class="chapter-number">2</div>
+        <div class="chapter-title-wrap">
+          <div class="chapter-label">Chapter 2 / 第二章</div>
+          <h2 class="chapter-title">分數魔法烘焙屋 4.0<br>四年級上學期完整攻略</h2>
+          <span class="for-tag for-teacher-parent">📚 老師 · 👨‍👩‍👧 家長</span>
+        </div>
+      </div>
+
+      <h3 class="section-title">2-1 整體架構</h3>
+      <p>4.0 版本的首頁提供兩種遊玩模式：</p>
+      <div class="flow-diagram">
+        <div class="flow-step">🏠 進入首頁</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">🍞 單人自學<br><small>（選關卡）</small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">📖 完成關卡<br><small>（收集星星）</small></div>
+      </div>
+      <div class="flow-diagram">
+        <div class="flow-step">🏠 進入首頁</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">⚔️ 雙人對決<br><small>（選主題）</small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">🏆 先達標<br><small>（指定甜點數）</small></div>
+      </div>
+      <div class="tip-box teacher" data-audience="teacher">
+        <div class="tip-box-label">📚 教師提示</div>
+        單人模式的四個關卡可以<strong>任意順序</strong>遊玩，但建議依照 1→2→3→4 的課程邏輯循序進行。每個關卡每次出 5 題，答對題目計分，最高可得 3 顆星。
+      </div>
+
+      <h3 class="section-title">2-2 四大關卡詳解</h3>
+
+      <!-- 關卡 1 -->
+      <div class="level-card">
+        <div class="level-card-header">
+          <span class="level-badge">關卡 1</span>
+          <h4 class="level-card-title">認識與互換魔法屋</h4>
+          <span class="level-emoji">🏰</span>
+        </div>
+        <p><strong>學習重點：</strong>認識真分數、假分數、帶分數，並能在三種形式之間互相轉換。</p>
+        <div class="audience-section" data-audience="teacher">
+          <div class="audience-section-header teacher">📚 老師版說明：關卡設計背景</div>
+          <div class="audience-section-body">
+            <p>此關卡針對的核心迷思是：<strong>孩子往往只知道「真分數」，對假分數和帶分數感到陌生</strong>。題目設計以「魔法材料包」為情境，要求孩子將各種分數形式互換，例如：</p>
+            <ul>
+              <li>將帶分數 2<span class="math-fraction" style="font-size:12pt"><span>3</span><span class="frac-bar"></span><span>5</span></span> 轉換為假分數 <span class="math-fraction" style="font-size:12pt"><span>13</span><span class="frac-bar"></span><span>5</span></span></li>
+              <li>將假分數 <span class="math-fraction" style="font-size:12pt"><span>7</span><span class="frac-bar"></span><span>3</span></span> 轉換為帶分數 2<span class="math-fraction" style="font-size:12pt"><span>1</span><span class="frac-bar"></span><span>3</span></span></li>
+            </ul>
+            <p>視覺化設計中，整數部分以「完整的麵包」呈現，分數部分以「切片麵包」呈現，有助學生建立整體與部分的概念連結。</p>
+          </div>
+        </div>
+        <div class="audience-section" data-audience="parent">
+          <div class="audience-section-header parent">👨‍👩‍👧 家長版說明：陪孩子玩的重點</div>
+          <div class="audience-section-body">
+            <p>如果孩子在轉換時卡住，可以問他：<strong>「一個完整的麵包能切成幾片？」</strong>帶分數的整數部分就是「幾個完整的」，分數部分就是「剩下幾片」。試著讓孩子說出口，而不是只靠記規則。</p>
+          </div>
+        </div>
+        <div class="speak-math-card">
+          <div class="speak-math-text">「整數 × 分母 + 分子 = 假分數的分子！<br>例如：2又3/5 → 2×5+3 = 13 → 所以是 13/5」</div>
+        </div>
+        <div class="level-card-tags">
+          <span class="skill-tag math">🔢 真假帶分數互換</span>
+          <span class="skill-tag concept">💡 整體與部分</span>
+        </div>
+      </div>
+
+      <!-- 關卡 2 -->
+      <div class="level-card">
+        <div class="level-card-header">
+          <span class="level-badge">關卡 2</span>
+          <h4 class="level-card-title">分數比大小天平</h4>
+          <span class="level-emoji">⚖️</span>
+        </div>
+        <p><strong>學習重點：</strong>比較同分母分數的大小、同分子分數的大小，並克服「數字越大分數越大」的整數偏誤。</p>
+        <div class="audience-section" data-audience="teacher">
+          <div class="audience-section-header teacher">📚 老師版說明：針對性設計</div>
+          <div class="audience-section-body">
+            <p>這一關是本版本的<strong>核心診斷關卡</strong>。它特別設計了大量「陷阱題」，例如：</p>
+            <ul>
+              <li><span class="math-fraction" style="font-size:12pt"><span>5</span><span class="frac-bar"></span><span>8</span></span> 與 <span class="math-fraction" style="font-size:12pt"><span>3</span><span class="frac-bar"></span><span>8</span></span>（同分母，分子大的較大——較直觀）</li>
+              <li><span class="math-fraction" style="font-size:12pt"><span>1</span><span class="frac-bar"></span><span>3</span></span> 與 <span class="math-fraction" style="font-size:12pt"><span>1</span><span class="frac-bar"></span><span>7</span></span>（同分子，分母小的較大——反直覺！）</li>
+            </ul>
+            <p>答錯時，系統會顯示<strong>半透明重疊圖形比較</strong>，讓孩子直觀看見「三等分的一份」遠大於「七等分的一份」。這是糾正整數偏誤（integer bias）最有效的視覺化策略之一。</p>
+          </div>
+        </div>
+        <div class="audience-section" data-audience="parent">
+          <div class="audience-section-header parent">👨‍👩‍👧 家長版說明：生活中的比較</div>
+          <div class="audience-section-body">
+            <p>和孩子說：<strong>「把一條巧克力分成 8 份，你拿 3 份；還是分成 3 份，你拿 1 份——哪個比較多？」</strong>先從具體食物感受，再連結到 <span class="math-fraction" style="font-size:12pt"><span>3</span><span class="frac-bar"></span><span>8</span></span> 和 <span class="math-fraction" style="font-size:12pt"><span>1</span><span class="frac-bar"></span><span>3</span></span> 的抽象比較。</p>
+          </div>
+        </div>
+        <div class="important-box">
+          <div class="important-box-title">⚠️ 常見迷思提醒</div>
+          「分母越大，分數越大」是孩子最常見的錯誤。請特別在這一關投入多一點時間，讓孩子透過反覆的圖形比對，建立正確的直覺。
+        </div>
+        <div class="level-card-tags">
+          <span class="skill-tag math">🔢 分數比大小</span>
+          <span class="skill-tag concept">💡 克服整數偏誤</span>
+        </div>
+      </div>
+
+      <!-- 關卡 3 -->
+      <div class="level-card">
+        <div class="level-card-header">
+          <span class="level-badge">關卡 3</span>
+          <h4 class="level-card-title">同分母加減魔法秤</h4>
+          <span class="level-emoji">🧪</span>
+        </div>
+        <p><strong>學習重點：</strong>計算同分母分數的加減，包含結果需化簡為帶分數（進位），以及帶分數相減需要借位的情形。</p>
+        <div class="audience-section" data-audience="teacher">
+          <div class="audience-section-header teacher">📚 老師版說明：題型分析</div>
+          <div class="audience-section-body">
+            <p>此關卡涵蓋三種難度層次的題型：</p>
+            <table>
+              <tr><th>難度</th><th>題型說明</th><th>例子</th></tr>
+              <tr><td>基礎</td><td>同分母加法（結果不進位）</td><td><span class="math-fraction" style="font-size:11pt"><span>2</span><span class="frac-bar"></span><span>7</span></span> + <span class="math-fraction" style="font-size:11pt"><span>3</span><span class="frac-bar"></span><span>7</span></span> = <span class="math-fraction" style="font-size:11pt"><span>5</span><span class="frac-bar"></span><span>7</span></span></td></tr>
+              <tr><td>進階</td><td>加法結果為假分數，需化簡</td><td><span class="math-fraction" style="font-size:11pt"><span>5</span><span class="frac-bar"></span><span>6</span></span> + <span class="math-fraction" style="font-size:11pt"><span>4</span><span class="frac-bar"></span><span>6</span></span> = 1<span class="math-fraction" style="font-size:11pt"><span>3</span><span class="frac-bar"></span><span>6</span></span></td></tr>
+              <tr><td>挑戰</td><td>帶分數相減需向整數借位</td><td>3<span class="math-fraction" style="font-size:11pt"><span>1</span><span class="frac-bar"></span><span>5</span></span> − 1<span class="math-fraction" style="font-size:11pt"><span>3</span><span class="frac-bar"></span><span>5</span></span></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="audience-section" data-audience="parent">
+          <div class="audience-section-header parent">👨‍👩‍👧 家長版說明：突破借位難關</div>
+          <div class="audience-section-body">
+            <div class="quote-block">「借一個整數，就變成分母那麼多的分數。<br>分母是 5，就借來 5 份；分母是 8，就借來 8 份。」</div>
+            <p>例如：3<span class="math-fraction" style="font-size:11pt"><span>1</span><span class="frac-bar"></span><span>5</span></span> = 2<span class="math-fraction" style="font-size:11pt"><span>6</span><span class="frac-bar"></span><span>5</span></span>，因為從 3 借了 1，就多了 <span class="math-fraction" style="font-size:11pt"><span>5</span><span class="frac-bar"></span><span>5</span></span>，加上原本的 <span class="math-fraction" style="font-size:11pt"><span>1</span><span class="frac-bar"></span><span>5</span></span> 就是 <span class="math-fraction" style="font-size:11pt"><span>6</span><span class="frac-bar"></span><span>5</span></span>。</p>
+          </div>
+        </div>
+        <div class="level-card-tags">
+          <span class="skill-tag math">🔢 同分母加減</span>
+          <span class="skill-tag math">🔢 帶分數借位</span>
+        </div>
+      </div>
+
+      <!-- 關卡 4 -->
+      <div class="level-card">
+        <div class="level-card-header">
+          <span class="level-badge">關卡 4</span>
+          <h4 class="level-card-title">倍數烤箱魔法陣</h4>
+          <span class="level-emoji">🍳</span>
+        </div>
+        <p><strong>學習重點：</strong>計算分數乘以整數，理解「連續相加」的意義（分母不變，只乘分子）。</p>
+        <div class="audience-section" data-audience="teacher">
+          <div class="audience-section-header teacher">📚 老師版說明：概念核心</div>
+          <div class="audience-section-body">
+            <p>分數乘以整數在這個階段的意義是<strong>「連續相加」</strong>，而非抽象的乘法。例如：<span class="math-fraction" style="font-size:11pt"><span>2</span><span class="frac-bar"></span><span>5</span></span> × 3 = <span class="math-fraction" style="font-size:11pt"><span>2</span><span class="frac-bar"></span><span>5</span></span> + <span class="math-fraction" style="font-size:11pt"><span>2</span><span class="frac-bar"></span><span>5</span></span> + <span class="math-fraction" style="font-size:11pt"><span>2</span><span class="frac-bar"></span><span>5</span></span> = <span class="math-fraction" style="font-size:11pt"><span>6</span><span class="frac-bar"></span><span>5</span></span> = 1<span class="math-fraction" style="font-size:11pt"><span>1</span><span class="frac-bar"></span><span>5</span></span></p>
+            <p>遊戲以「把數盤甜點倒進同一個烤盤」情境呈現，有效避免孩子錯誤地將分母也乘以整數。</p>
+            <p><strong>教師補充：</strong>課程綱要在此階段僅要求分數乘整數，不涉及分數乘分數，請勿超前介紹。</p>
+          </div>
+        </div>
+        <div class="audience-section" data-audience="parent">
+          <div class="audience-section-header parent">👨‍👩‍👧 家長版說明</div>
+          <div class="audience-section-body">
+            <div class="speak-math-card">
+              <div class="speak-math-text">「分母不變，只把分子乘以整數！<br>因為分數乘整數，就是把同樣的份數加了好幾次。」</div>
+            </div>
+          </div>
+        </div>
+        <div class="level-card-tags">
+          <span class="skill-tag math">🔢 分數乘整數</span>
+          <span class="skill-tag concept">💡 連續相加意義</span>
+        </div>
+      </div>
+
+      <h3 class="section-title">2-3 雙人對決模式說明</h3>
+      <table>
+        <tr><th>設定項目</th><th>說明</th></tr>
+        <tr><td>選擇關卡</td><td>可選擇 4 個關卡主題之一，雙方使用同一主題的隨機題目</td></tr>
+        <tr><td>獲勝條件</td><td>先答對指定數量（5、10 或 15 個）的玩家獲勝</td></tr>
+        <tr><td>計分</td><td>每答對一題得 1 個甜點；答錯需重新作答（不扣分）</td></tr>
+        <tr><td>適合場合</td><td>課堂分組競賽、兄弟姊妹在家練習、同桌小組活動</td></tr>
+      </table>
+
+      <div class="divider-spark">🍞 · ⚖️ · 🍳</div>
+    </section>
+
+    <!-- ======================================================
+         第三章：5.0 詳解
+    ====================================================== -->
+    <section class="chapter" id="chapter3" data-audience="teacher parent">
+      <div class="chapter-header">
+        <div class="chapter-number">3</div>
+        <div class="chapter-title-wrap">
+          <div class="chapter-label">Chapter 3 / 第三章</div>
+          <h2 class="chapter-title">分數魔法烘焙屋 5.0<br>四年級下學期完整攻略</h2>
+          <span class="for-tag for-teacher-parent">📚 老師 · 👨‍👩‍👧 家長</span>
+        </div>
+      </div>
+
+      <h3 class="section-title">3-1 整體架構</h3>
+      <p>5.0 版本在結構上比 4.0 更加豐富，除了四大遊戲關卡之外，還特別增加了一個<strong>「等值分數顯示器」學習探索區</strong>，讓孩子在玩遊戲之前，先有機會自由探索等值分數的意義。</p>
+      <div class="tip-box parent">
+        <div class="tip-box-label">🏠 家長提示</div>
+        <strong>建議先帶孩子玩「等值分數顯示器（探索區）」！</strong>這個區域沒有考題壓力，孩子可以自由調整分母、看切蛋糕或分甜甜圈，親自「發現」等值分數的規律，比直接記公式更有效果。
+      </div>
+
+      <h3 class="section-title">3-2 探索區：等值分數顯示器 🔮</h3>
+      <div class="audience-section" data-audience="teacher">
+        <div class="audience-section-header teacher">📚 老師版說明：探索區的兩種模式</div>
+        <div class="audience-section-body">
+          <table>
+            <tr><th>模式</th><th>情境</th><th>數學意義</th></tr>
+            <tr><td>🍰 切蛋糕</td><td>圓形蛋糕 / 長條巧克力</td><td>連續量的分割（面積模型）</td></tr>
+            <tr><td>🍩 分甜甜圈</td><td>一盒 12 或 24 個甜甜圈</td><td>離散量的分組（集合模型）</td></tr>
+          </table>
+          <p>點擊「🧪 切細點 (×2)」和「🧪 成串包裝 (÷2)」按鈕，可以讓孩子觀察分子分母<strong>同時乘除同一個數</strong>時，分數值不改變的規律。</p>
+        </div>
+      </div>
+      <div class="audience-section" data-audience="parent">
+        <div class="audience-section-header parent">👨‍👩‍👧 家長版說明：引導提問</div>
+        <div class="audience-section-body">
+          <ul>
+            <li>「你有沒有發現，雖然數字變了，但兩邊的蛋糕一樣大？」</li>
+            <li>「按了『切細點』之後，分子和分母各變成幾倍了？」</li>
+            <li>「12 個甜甜圈分成 3 組和分成 6 組，你拿一樣的比例，總共拿的個數一樣嗎？」</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="section-title">3-3 四大遊戲關卡詳解</h3>
+
+      <!-- 關卡一 -->
+      <div class="level-card">
+        <div class="level-card-header">
+          <span class="level-badge">關卡一</span>
+          <h4 class="level-card-title">等值披薩大配對</h4>
+          <span class="level-emoji">🍕</span>
+        </div>
+        <p><strong>學習重點：</strong>透過圖形辨認等值分數，克服「數字不一樣就不相等」的視覺偏誤。</p>
+        <div class="audience-section" data-audience="teacher">
+          <div class="audience-section-header teacher">📚 老師版說明</div>
+          <div class="audience-section-body">
+            <p>孩子需要從選項中<strong>拖曳</strong>與目標披薩「等值」的選項，放入魔法爐。若放入錯誤選項，魔法爐會顯示「半透明重疊比對」——兩個披薩重疊顯示，讓孩子清楚看見面積的差異。</p>
+          </div>
+        </div>
+        <div class="audience-section" data-audience="parent">
+          <div class="audience-section-header parent">👨‍👩‍👧 家長版說明</div>
+          <div class="audience-section-body">
+            <p>這關考的是「看圖」能力，不需要計算。鼓勵孩子先<strong>目測面積</strong>，再去核對分數數字。如果孩子做對了，問他：「你怎麼知道這兩個一樣大？」</p>
+          </div>
+        </div>
+        <div class="level-card-tags">
+          <span class="skill-tag play">🎮 拖曳互動</span>
+          <span class="skill-tag concept">💡 圖形等值辨認</span>
+        </div>
+      </div>
+
+      <!-- 關卡二 -->
+      <div class="level-card">
+        <div class="level-card-header">
+          <span class="level-badge">關卡二</span>
+          <h4 class="level-card-title">魔法甜甜圈包裝員</h4>
+          <span class="level-emoji">🍩</span>
+        </div>
+        <p><strong>學習重點：</strong>透過離散量的實際操作，理解等值分數在「集合模型」中的意義。</p>
+        <div class="audience-section" data-audience="teacher">
+          <div class="audience-section-header teacher">📚 老師版說明：操作流程</div>
+          <div class="audience-section-body">
+            <ol class="steps">
+              <li>選擇要把這盒甜甜圈「平分成幾組」（決定分母）。畫面上的甜甜圈會動態顯示分組的竹籤串連效果。</li>
+              <li>點選被串起來的「組」，直到選取量等於題目要求的分數（決定分子）。</li>
+            </ol>
+            <p><strong>教學亮點：</strong>同一道題目可以有多種平分方式，且每種方式拿走的甜甜圈總數相同——這正是等值分數的核心體驗。</p>
+          </div>
+        </div>
+        <div class="level-card-tags">
+          <span class="skill-tag play">🎮 點選互動</span>
+          <span class="skill-tag concept">💡 離散量等值</span>
+        </div>
+      </div>
+
+      <!-- 關卡三 -->
+      <div class="level-card">
+        <div class="level-card-header">
+          <span class="level-badge">關卡三</span>
+          <h4 class="level-card-title">等值變換天平</h4>
+          <span class="level-emoji">⚖️</span>
+        </div>
+        <p><strong>學習重點：</strong>理解並應用「分子分母同乘以（或同除以）同一個數，分數大小不變」的規律。</p>
+        <div class="audience-section" data-audience="teacher">
+          <div class="audience-section-header teacher">📚 老師版說明</div>
+          <div class="audience-section-body">
+            <p>孩子需要將「倍數藥水」拖曳放入「分子槽」與「分母槽」。只有當<strong>分子和分母放入相同的數字</strong>（且答案正確）時，天平才會平衡。若分子放 ×2、分母放 ×3，天平就會向一側傾斜，讓孩子看見「比例被破壞了」。</p>
+          </div>
+        </div>
+        <div class="audience-section" data-audience="parent">
+          <div class="audience-section-header parent">👨‍👩‍👧 家長版說明</div>
+          <div class="audience-section-body">
+            <div class="speak-math-card">
+              <div class="speak-math-text">「切細點：分子分母同時乘以一樣的數。<br>成串包裝：分子分母同時除以一樣的數。<br>上下必須一模一樣，天平才會平！」</div>
+            </div>
+          </div>
+        </div>
+        <div class="important-box">
+          <div class="important-box-title">⚠️ 關鍵概念警示</div>
+          分子和分母<strong>必須乘除同一個數</strong>。若分子乘 2、分母乘 3，分數的值就改變了，不再是等值分數。遊戲透過天平傾斜的動畫視覺化這個結果。
+        </div>
+        <div class="level-card-tags">
+          <span class="skill-tag play">🎮 拖曳互動</span>
+          <span class="skill-tag math">🔢 同乘/同除規律</span>
+        </div>
+      </div>
+
+      <!-- 關卡四 -->
+      <div class="level-card">
+        <div class="level-card-header">
+          <span class="level-badge">關卡四</span>
+          <h4 class="level-card-title">數線跳跳尋寶記</h4>
+          <span class="level-emoji">🏃</span>
+        </div>
+        <p><strong>學習重點：</strong>在數線上定位分數與小數，理解等值分數與小數在數線上代表相同的位置。</p>
+        <div class="audience-section" data-audience="teacher">
+          <div class="audience-section-header teacher">📚 老師版說明</div>
+          <div class="audience-section-body">
+            <p>這是本版本<strong>難度最高</strong>的關卡，整合了等值分數與分小數互換的概念。數線上同時顯示分數刻度和小數刻度，讓學生親眼看見 <span class="math-fraction" style="font-size:11pt"><span>4</span><span class="frac-bar"></span><span>5</span></span> = <span class="math-fraction" style="font-size:11pt"><span>8</span><span class="frac-bar"></span><span>10</span></span> = 0.8 在數線上是<strong>同一個點</strong>。這是銜接五年級小數課程的重要橋梁。</p>
+          </div>
+        </div>
+        <div class="audience-section" data-audience="parent">
+          <div class="audience-section-header parent">👨‍👩‍👧 家長版說明</div>
+          <div class="audience-section-body">
+            <p>告訴孩子：<strong>「小數就是分母是 10（或 100）的分數的縮寫！」</strong>例如 0.3 = <span class="math-fraction" style="font-size:11pt"><span>3</span><span class="frac-bar"></span><span>10</span></span>，0.6 = <span class="math-fraction" style="font-size:11pt"><span>3</span><span class="frac-bar"></span><span>5</span></span>。在數線上指著相同的點，讓孩子直觀感受「它們其實是同一個數」。</p>
+          </div>
+        </div>
+        <div class="level-card-tags">
+          <span class="skill-tag play">🎮 步長跳躍</span>
+          <span class="skill-tag math">🔢 分小數互換</span>
+          <span class="skill-tag concept">💡 數線定位</span>
+        </div>
+      </div>
+
+      <div class="divider-spark">🧁 · 🍕 · 🏃</div>
+    </section>
+
+    <!-- ======================================================
+         第四章：老師指引
+    ====================================================== -->
+    <section class="chapter" id="chapter4" data-audience="teacher">
+      <div class="chapter-header">
+        <div class="chapter-number">4</div>
+        <div class="chapter-title-wrap">
+          <div class="chapter-label">Chapter 4 / 第四章</div>
+          <h2 class="chapter-title">老師的教學應用指引</h2>
+          <span class="for-tag for-teacher">📚 國小老師專屬</span>
+        </div>
+      </div>
+
+      <h3 class="section-title">4-1 在課堂中的定位建議</h3>
+      <div class="scenario-card">
+        <div class="scenario-title">🌅 模式 A：課堂引入（導課）</div>
+        <p>上新課前，先讓學生自由玩探索區（5.0 版本）或第一關（4.0 版本）5～10 分鐘。<br><strong>適合關卡：</strong>4.0 關卡1、5.0 探索區</p>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-title">☀️ 模式 B：課中練習（鞏固）</div>
+        <p>講完某個概念後，讓學生立即到對應關卡練習 10～15 分鐘。<br><strong>適合關卡：</strong>4.0 關卡2（答錯後看重疊比對）、5.0 關卡三（天平視覺化）</p>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-title">🏆 模式 C：課末競賽（收尾）</div>
+        <p>下課前 5～10 分鐘，舉辦雙人對決。建議設定「5 個甜點」快速模式，一局約 4～5 分鐘即可完成。</p>
+      </div>
+
+      <h3 class="section-title">4-2 各單元對應關卡速查表</h3>
+      <table>
+        <tr><th>課程進度</th><th>建議使用</th><th>教學目標</th></tr>
+        <tr><td>四上：認識假分數與帶分數</td><td>4.0 — 關卡 1</td><td>三種分數形式的辨認與互換</td></tr>
+        <tr><td>四上：分數比大小</td><td>4.0 — 關卡 2</td><td>同分母/同分子比較，破除整數偏誤</td></tr>
+        <tr><td>四上：同分母分數加減</td><td>4.0 — 關卡 3</td><td>進位、借位計算練習</td></tr>
+        <tr><td>四上：分數乘以整數</td><td>4.0 — 關卡 4</td><td>連續相加意義，分母不變原則</td></tr>
+        <tr><td>四下：等值分數意義導入</td><td>5.0 — 探索區</td><td>連續量/離散量的等值直觀體驗</td></tr>
+        <tr><td>四下：圖形辨認等值分數</td><td>5.0 — 關卡一</td><td>圖形等值，破除數字偏誤</td></tr>
+        <tr><td>四下：離散量等值分數</td><td>5.0 — 關卡二</td><td>集合模型中的等值操作</td></tr>
+        <tr><td>四下：等值分數的生成規律</td><td>5.0 — 關卡三</td><td>分子分母同乘/除同一個數</td></tr>
+        <tr><td>四下：分數與小數互換</td><td>5.0 — 關卡四</td><td>數線定位，分小數互換</td></tr>
+      </table>
+
+      <h3 class="section-title">4-3 差異化教學應用</h3>
+      <div class="two-col">
+        <div class="two-col-item">
+          <h5>🌱 學習落後的孩子</h5>
+          <p>從較基礎的關卡反覆練習，利用「語音讀題」功能減輕識字壓力。先在單人模式建立信心，再進入雙人對決。</p>
+        </div>
+        <div class="two-col-item">
+          <h5>🚀 學習超前的孩子</h5>
+          <p>讓他們先自行完成所有關卡，再嘗試用最少步驟完成 5.0 關卡四。或讓他們擔任「小老師」，幫助同學解釋概念。</p>
+        </div>
+      </div>
+
+      <div class="tip-box teacher">
+        <div class="tip-box-label">📚 語音讀題的教學應用</div>
+        在電腦教室使用時，建議每台電腦配備耳機，避免多台電腦同時播放語音造成干擾。若整班共用同一個螢幕（投影），則可以關閉自動讀題，由老師親自帶著全班朗讀題目。
+      </div>
+
+      <div class="divider-spark">📚 · 🍎 · 📝</div>
+    </section>
+
+    <!-- ======================================================
+         第五章：家長指引
+    ====================================================== -->
+    <section class="chapter" id="chapter5" data-audience="parent">
+      <div class="chapter-header">
+        <div class="chapter-number">5</div>
+        <div class="chapter-title-wrap">
+          <div class="chapter-label">Chapter 5 / 第五章</div>
+          <h2 class="chapter-title">家長的陪學攻略</h2>
+          <span class="for-tag for-parent">👨‍👩‍👧 家長專屬</span>
+        </div>
+      </div>
+
+      <p>許多家長看到「互動遊戲」可能會擔心：孩子是「在玩」還是「在學」？答案是：<strong>兩者同時在發生。</strong></p>
+      <div class="quote-block">「我聽到的，我忘記了；我看到的，我記住了；我做到的，我理解了。」<br><small>— 教育學著名格言</small></div>
+
+      <h3 class="section-title">5-1 陪學的黃金原則</h3>
+      <div class="tip-box parent">
+        <div class="tip-box-label">🏠 黃金原則 1：先讓孩子自己試，不要急著告訴答案</div>
+        就算孩子答錯，網頁也會給視覺化的說明。讓孩子先「看到錯誤」，比家長直接說答案更有效。問他：「你覺得哪裡不對？」
+      </div>
+      <div class="tip-box parent">
+        <div class="tip-box-label">🏠 黃金原則 2：讓孩子說出他的想法</div>
+        答對了也問他：「你怎麼知道的？」讓孩子用語言解釋概念，是確認真正理解（而非猜對）的最好方式。
+      </div>
+      <div class="tip-box parent">
+        <div class="tip-box-label">🏠 黃金原則 3：連結生活中的分數</div>
+        遊戲結束後，找一個生活中的分數例子——分披薩、量量看杯子裡的飲料、切水果——讓孩子把學到的概念應用出來。
+      </div>
+
+      <h3 class="section-title">5-2 各關卡的陪學提問集</h3>
+      <table>
+        <tr><th>關卡</th><th>推薦提問</th></tr>
+        <tr><td>4.0 關卡1 真假帶分數</td><td>「1 個半蛋糕，要怎麼用分數表示？可以用帶分數、也可以用假分數喔！」</td></tr>
+        <tr><td>4.0 關卡2 比大小</td><td>「把一條糖分成 10 份拿 3 份，和分成 4 份拿 1 份，你覺得哪個多？」</td></tr>
+        <tr><td>4.0 關卡3 加減</td><td>「如果從 3 個蛋糕借出 1 個，就剩幾個？那分數的部分怎麼算？」</td></tr>
+        <tr><td>4.0 關卡4 整數倍</td><td>「3 盤都是 2/5 個蛋糕，倒在一起是幾個？用加法算看看！」</td></tr>
+        <tr><td>5.0 探索區</td><td>「你把蛋糕切成 8 份取了 2 份，跟切成 4 份取了 1 份，哪個大？試試看！」</td></tr>
+        <tr><td>5.0 關卡三 天平</td><td>「分子乘 2、分母乘 3 的話，天平有沒有傾斜？為什麼？」</td></tr>
+        <tr><td>5.0 關卡四 數線</td><td>「0.5 和 1/2 在數線上是同一個點嗎？試著讓小兔子跳到那裡！」</td></tr>
+      </table>
+
+      <h3 class="section-title">5-3 每次陪學多久最合適？</h3>
+      <div class="two-col">
+        <div class="two-col-item">
+          <h5>✅ 建議做法</h5>
+          <ul><li>一次專注玩 1～2 個關卡</li><li>配合學校課程進度選擇關卡</li><li>使用前問孩子「今天學校學了什麼？」</li></ul>
+        </div>
+        <div class="two-col-item">
+          <h5>❌ 請避免</h5>
+          <ul><li>讓孩子一個人長時間獨自玩（失去引導）</li><li>以「做完全部關卡」為硬性目標</li><li>把遊戲成績和孩子的能力畫等號</li></ul>
+        </div>
+      </div>
+
+      <div class="divider-spark">👨‍👩‍👧 · 🍰 · 💛</div>
+    </section>
+
+    <!-- ======================================================
+         第六章：學生攻略
+    ====================================================== -->
+    <section class="chapter" id="chapter6" data-audience="student">
+      <div class="chapter-header">
+        <div class="chapter-number">6</div>
+        <div class="chapter-title-wrap">
+          <div class="chapter-label">Chapter 6 / 第六章</div>
+          <h2 class="chapter-title">給小朋友的自學攻略</h2>
+          <span class="for-tag for-student">🌟 三四年級同學專屬</span>
+        </div>
+      </div>
+
+      <div class="student-tip">
+        <div class="student-tip-title">🧁 先玩這個！</div>
+        <p>第一次來的話，先按「單人自學模式」，從<strong>關卡 1</strong> 開始！<br>每一關都有5題，答完可以得到最多 3 顆星 ⭐⭐⭐</p>
+      </div>
+
+      <h3 class="section-title">6-1 分數魔法烘焙屋 4.0 — 四大關卡秘技</h3>
+      <div class="student-tip">
+        <div class="student-tip-title">🏰 關卡 1 秘技</div>
+        <p>看到帶分數（像 2又3/5）要換成假分數，記這個口訣：</p>
+        <p><strong>「整數 × 分母 + 分子，放上去就是假分數的分子！」</strong><br>例如：2又3/5 → 2×5+3 = 13，所以是 13/5 ！</p>
+      </div>
+      <div class="student-tip">
+        <div class="student-tip-title">⚖️ 關卡 2 秘技</div>
+        <p>比大小的時候，不要只看數字！</p>
+        <ul>
+          <li><strong>同分母的時候：分子大的比較大。</strong></li>
+          <li><strong>同分子的時候：分母小的反而比較大！</strong>（因為切的份數越少，每份越大）</li>
+        </ul>
+      </div>
+      <div class="student-tip">
+        <div class="student-tip-title">🧪 關卡 3 秘技</div>
+        <p>同分母加減法記住：<strong>分母不動，只加減分子！</strong><br>如果答案的分子比分母大，就要換成帶分數喔。<br>借位的時候，向整數借 1，就等於借了「分母個分子」！</p>
+      </div>
+      <div class="student-tip">
+        <div class="student-tip-title">🍳 關卡 4 秘技</div>
+        <p>分數 × 整數，<strong>只有分子要乘！分母不變！</strong><br>比如 2/5 × 3 = 6/5 = 1又1/5。<br>想成：把 3 盤各有 2/5 個蛋糕的甜點倒在一起！</p>
+      </div>
+
+      <h3 class="section-title">6-2 分數魔法烘焙屋 5.0 — 等值分數攻略</h3>
+      <div class="student-tip">
+        <div class="student-tip-title">🔮 探索區怎麼玩？</div>
+        <p>這個區域沒有答題，就是自由玩！<br>試著把蛋糕從 4 份切到 8 份，看看兩邊的圖有沒有一樣大？<br>按一下「切細點 ×2」，分子和分母各變成幾倍了？</p>
+      </div>
+      <div class="student-tip">
+        <div class="student-tip-title">🍕 關卡一秘技</div>
+        <p><strong>不要只看數字！要看圖！</strong><br>有時候數字大的，圖反而比較小。找和盤子裡一樣大的那個披薩，拖過去就對了！</p>
+      </div>
+      <div class="student-tip">
+        <div class="student-tip-title">🍩 關卡二秘技</div>
+        <p>先想「要分成幾組」，點那個數字，甜甜圈就會被串起來！<br>然後再點你要「拿走幾組」，點到你需要的份數就停下來！<br>按「包裝完成，出貨！」就完成了！</p>
+      </div>
+      <div class="student-tip">
+        <div class="student-tip-title">⚖️ 關卡三秘技</div>
+        <p>記住魔法口訣：<strong>分子和分母要放一模一樣的數字！</strong><br>如果分子放 ×2，分母也要放 ×2，天平才會平！</p>
+      </div>
+      <div class="student-tip">
+        <div class="student-tip-title">🐰 關卡四秘技</div>
+        <p>看清楚寶箱在哪裡（是分數還是小數？）<br><strong>0.1 = 1/10；0.5 = 1/2；0.8 = 4/5</strong><br>選合適的步長卡，讓小兔子精準跳到那個點，寶箱就打開了！</p>
+      </div>
+
+      <div class="student-tip">
+        <div class="student-tip-title">⭐⭐⭐ 集星星攻略</div>
+        <ul>
+          <li>每一關最多可以得 3 顆星</li>
+          <li>答對越多題、越快，得到的星星越多</li>
+          <li>如果第一次沒得到 3 顆星，可以再玩一次！</li>
+          <li>雙人對決：先完成指定數量甜點的人獲勝！</li>
+        </ul>
+      </div>
+
+      <div class="divider-spark">🌟 · 🍪 · 🏆</div>
+    </section>
+
+    <!-- ======================================================
+         附錄
+    ====================================================== -->
+    <section class="chapter" id="appendix" data-audience="all">
+      <div class="chapter-header">
+        <div class="chapter-number">附</div>
+        <div class="chapter-title-wrap">
+          <div class="chapter-label">Appendix / 附錄</div>
+          <h2 class="chapter-title">數學概念對照表 &amp; 常見問題 Q&amp;A</h2>
+          <span class="for-tag for-all">👥 全體讀者</span>
+        </div>
+      </div>
+
+      <h3 class="section-title">附一：四年級分數重要概念對照表</h3>
+      <table>
+        <tr><th>概念</th><th>數學定義</th><th>生活比喻</th><th>對應關卡</th></tr>
+        <tr><td><strong>真分數</strong></td><td>分子 &lt; 分母（值 &lt; 1）</td><td>不足 1 個蛋糕的部分</td><td>4.0 關卡1</td></tr>
+        <tr><td><strong>假分數</strong></td><td>分子 ≥ 分母（值 ≥ 1）</td><td>超過 1 整個的份數</td><td>4.0 關卡1</td></tr>
+        <tr><td><strong>帶分數</strong></td><td>整數 + 真分數</td><td>2 個蛋糕又 3/5 個</td><td>4.0 關卡1</td></tr>
+        <tr><td><strong>同分母比大小</strong></td><td>分母同，分子大的較大</td><td>同一蛋糕，拿越多越多</td><td>4.0 關卡2</td></tr>
+        <tr><td><strong>同分子比大小</strong></td><td>分子同，分母小的較大</td><td>拿「一份」，切越少越大</td><td>4.0 關卡2</td></tr>
+        <tr><td><strong>同分母加減</strong></td><td>分母不變，只加減分子</td><td>同一蛋糕的份數合計</td><td>4.0 關卡3</td></tr>
+        <tr><td><strong>分數整數倍</strong></td><td>分子×整數，分母不變</td><td>幾盤相同甜點倒在一起</td><td>4.0 關卡4</td></tr>
+        <tr><td><strong>等值分數</strong></td><td>大小相等但表示方式不同</td><td>同樣大的披薩，切法不同</td><td>5.0 全部</td></tr>
+        <tr><td><strong>等值生成（乘）</strong></td><td>分子分母同乘以同一個數</td><td>把蛋糕切更細但取同比例</td><td>5.0 探索/關卡三</td></tr>
+        <tr><td><strong>等值生成（除）</strong></td><td>分子分母同除以同一個數</td><td>把切細的甜甜圈串成大組</td><td>5.0 探索/關卡三</td></tr>
+        <tr><td><strong>分小數互換</strong></td><td>分母為 10/100 的分數↔小數</td><td>量杯的刻度兩種寫法</td><td>5.0 關卡四</td></tr>
+      </table>
+
+      <h3 class="section-title">附二：常見問題 Q&amp;A</h3>
+
+      <div class="qa-item">
+        <div class="qa-question">❓ 這個網頁需要安裝任何程式嗎？</div>
+        <div class="qa-answer">不需要！用任何裝置的瀏覽器（Chrome、Safari、Edge 皆可）直接開啟網頁即可使用。建議使用平板或電腦以獲得最佳操作體驗，手機螢幕過小可能影響部分拖曳功能。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-question">❓ 孩子的遊戲進度和星星會存檔嗎？</div>
+        <div class="qa-answer">是的！星星數和答題記錄會儲存在瀏覽器的 localStorage 中，只要在同一台裝置、同一個瀏覽器開啟網頁，就能繼續上次的進度。若清除瀏覽器快取，進度會重置。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-question">❓ 雙人對決需要兩台裝置嗎？</div>
+        <div class="qa-answer">不需要！雙人對決是「同屏」模式——兩個人坐在同一台電腦或平板前，各自負責螢幕的左側或右側。建議使用平板或電腦，手機螢幕過小不方便。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-question">❓ 5.0 的「切細點」和「成串包裝」是什麼意思？</div>
+        <div class="qa-answer">
+          <p><strong>切細點（×2）：</strong>把蛋糕切成更細的份數。例如本來切 4 份，切細後變成 8 份，分子分母都乘以 2，分數大小不變（等值）。</p>
+          <p><strong>成串包裝（÷2）：</strong>把細份的蛋糕「合成」更大的份數。例如 8 份合成 4 份，分子分母都除以 2，分數大小也不變（化簡）。</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-question">❓ 孩子一直答錯同一道題，怎麼辦？</div>
+        <div class="qa-answer">
+          <ol class="steps" style="margin-top:8px;">
+            <li>先讓孩子「看」網頁給出的圖形回饋（不要急著解說）</li>
+            <li>問孩子：「你為什麼選這個答案？」</li>
+            <li>用生活比喻（食物、切水果）重新說明概念</li>
+            <li>再讓孩子試一次</li>
+          </ol>
+        </div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-question">❓ 4.0 和 5.0 哪個難度比較高？</div>
+        <div class="qa-answer">兩個版本對應不同學期的學習目標，難度不是線性比較。4.0 主攻「計算」（加減、乘法），5.0 主攻「概念理解」（等值）。建議先完成學校的 4.0 對應課程，再進入 5.0。</div>
+      </div>
+
+      <h3 class="section-title">附三：分數學習發展路線圖</h3>
+      <div class="flow-diagram" style="flex-direction:column;align-items:flex-start;gap:8px;padding:24px;background:var(--color-bg-warm);border-radius:16px;border:2px solid var(--color-border);">
+        <div style="display:flex;align-items:center;gap:12px;width:100%;">
+          <span>📍</span><div class="flow-step" style="flex:1;">三年級：初識分數（單位分數、幾分之幾）</div>
+        </div>
+        <div style="padding-left:12px;color:var(--color-secondary);font-size:20px;">↓</div>
+        <div style="display:flex;align-items:center;gap:12px;width:100%;">
+          <span>🍞</span><div class="flow-step" style="flex:1;background:#FFF3E0;border-color:#FFB74D;">四年級上：4.0 — 假帶分數・比大小・同分母加減・整數倍</div>
+        </div>
+        <div style="padding-left:12px;color:var(--color-secondary);font-size:20px;">↓</div>
+        <div style="display:flex;align-items:center;gap:12px;width:100%;">
+          <span>🧁</span><div class="flow-step" style="flex:1;background:#E8EAF6;border-color:#7986CB;">四年級下：5.0 — 等值分數・分小數互換・數線</div>
+        </div>
+        <div style="padding-left:12px;color:var(--color-secondary);font-size:20px;">↓</div>
+        <div style="display:flex;align-items:center;gap:12px;width:100%;">
+          <span>🚀</span><div class="flow-step" style="flex:1;">五年級：分數的四則運算・通分・比較（銜接）</div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- ======================================================
+     頁尾
+====================================================== -->
+<footer class="app-footer">
+  <p>🧁 <strong>三、四年級《分數魔法烘焙屋》親師生互動數學指南大合輯</strong></p>
+  <p>本書介紹之互動教材：「分數魔法烘焙屋 4.0」（四年級上學期）&amp;「分數魔法烘焙屋 5.0」（四年級下學期）</p>
+  <p>內容參考：康軒版國小三、四年級數學「分數」單元</p>
+  <p>設計者：國立屏科實驗高級中等學校（國小部）林敬修老師 與 Antigravity 共同創作</p>
+  <br>
+  <p style="opacity:.55">© 2026 本文件版權所有。未經許可請勿商業使用。</p>
+  <p style="opacity:.4;font-size:10pt;margin-top:6px;">本書為數位文件，支援深色模式與受眾篩選。正文字體大小符合教育文件規範（正文 ≥ 12pt）。</p>
+</footer>
+
+<!-- ======================================================
+     JavaScript：深色模式 & 受眾篩選 & 側邊欄高亮
+====================================================== -->
+<script>
+  // 深色模式
+  function toggleTheme() {
+    const html = document.documentElement;
+    const btn  = document.getElementById('theme-toggle');
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.setAttribute('data-theme', 'light');
+      btn.textContent = '🌙 深色模式';
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      btn.textContent = '☀️ 亮色模式';
+    }
+  }
+
+  // 受眾篩選
+  function setFilter(role) {
+    const body = document.body;
+    // 移除所有篩選 class
+    body.classList.remove('filter-teacher', 'filter-parent', 'filter-student');
+    // 更新按鈕狀態
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('filter-' + role).classList.add('active');
+    // 套用新篩選
+    if (role !== 'all') {
+      body.classList.add('filter-' + role);
+    }
+  }
+
+  // 側邊欄捲動高亮
+  const sections = document.querySelectorAll('.chapter, .toc, .cover-section');
+  const navLinks = document.querySelectorAll('.sidebar-menu a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
