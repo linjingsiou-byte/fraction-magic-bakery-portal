@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>數獨 300 題 - 互動教學與自主學習樂園（引用洪進益老師）</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Firebase SDK (v10 compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="logo-group">
+        <span class="logo-icon">🧩</span>
+        <div>
+          <h1 class="site-title">數獨 300 題 - 互動學習樂園</h1>
+          <p class="site-subtitle">低年級(4×4) • 中年級(6×6) • 高年級(9×9)</p>
+        </div>
+      </div>
+
+      <!-- 學生個人資訊與歷程切換 -->
+      <div class="user-action-group">
+        <button id="btn-sound-toggle" class="btn-icon-toggle" title="切換音效開關">
+          🔊 音效
+        </button>
+        <button id="btn-student-info" class="btn-secondary">
+          👤 <span id="display-user-name">訪客學生</span> <span id="display-user-class"></span>
+        </button>
+        <button id="btn-show-report" class="btn-primary">
+          🏆 學習紀錄與證明
+        </button>
+        <button id="btn-teacher-dashboard" class="btn-teacher">
+          📊 老師班級看板
+        </button>
+      </div>
+    </div>
+
+    <!-- 版權與出處告示 -->
+    <div class="attribution-banner">
+      📢 資料出處：引用<strong>洪進益老師（小益老師教你玩數學解謎）</strong>分享之《數獨300題》教材教具
+      <span id="cloud-sync-status" class="cloud-badge">☁️ 雲端已連線</span>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="app-container">
+
+    <!-- 頁籤選擇（低/中/高年級） -->
+    <nav class="grade-tabs">
+      <button class="grade-tab active" data-grade="low">
+        <span class="tab-badge">4×4</span>
+        低年級 (100題)
+      </button>
+      <button class="grade-tab" data-grade="medium">
+        <span class="tab-badge">6×6</span>
+        中年級 (100題)
+      </button>
+      <button class="grade-tab" data-grade="high">
+        <span class="tab-badge">9×9</span>
+        高年級 (100題)
+      </button>
+    </nav>
+
+    <!-- 關卡選擇列表 (Level Selector) -->
+    <section id="level-select-section" class="view-section active">
+      <div class="level-header">
+        <div class="level-stats">
+          <h2>🎯 <span id="current-grade-title">低年級 4×4 數獨</span></h2>
+          <p id="grade-progress-text">完成進度：0 / 100 題</p>
+        </div>
+        <div class="level-filter-group">
+          <button class="btn-filter active" data-filter="all">全部關卡</button>
+          <button class="btn-filter" data-filter="uncompleted">未完成</button>
+          <button class="btn-filter" data-filter="completed">已完成</button>
+        </div>
+      </div>
+
+      <!-- 100 關卡格子陣列 -->
+      <div id="level-grid" class="level-grid"></div>
+    </section>
+
+    <!-- 遊戲主盤面區 (Game Play View) -->
+    <section id="game-section" class="view-section">
+      <div class="game-header">
+        <button id="btn-back-levels" class="btn-secondary">
+          ⬅ 返回關卡列表
+        </button>
+        
+        <div class="game-info">
+          <h2 id="puzzle-title">低年級 第 1 題</h2>
+          <div class="puzzle-meta">
+            <span id="puzzle-difficulty" class="badge-diff">難度：★☆☆☆☆</span>
+            <span id="puzzle-timer" class="badge-time">⏱️ 00:00</span>
+          </div>
+        </div>
+
+        <div class="game-actions">
+          <button id="btn-reset" class="btn-secondary" title="重新開始此題">
+            🔄 重來
+          </button>
+        </div>
+      </div>
+
+      <!-- 數獨盤面與工具列主容器 -->
+      <div class="game-layout">
+
+        <!-- 盤面區 -->
+        <div class="sudoku-container">
+          <div id="sudoku-board" class="sudoku-board"></div>
+        </div>
+
+        <!-- 操作面板區 -->
+        <div class="control-panel">
+          
+          <!-- 題目提示與指引 -->
+          <div class="tip-box">
+            <div class="tip-header">💡 思考小解密</div>
+            <div id="tip-content" class="tip-body">先看哪一列只缺一個數字，最容易開始！</div>
+          </div>
+
+          <!-- 直覺填答模式切換 -->
+          <div class="mode-toggle-group">
+            <div class="input-mode-tabs">
+              <button id="btn-mode-cell" class="btn-mode-tab active" title="先選格子，再按數字填入">
+                👇 先點格子填數
+              </button>
+              <button id="btn-mode-number" class="btn-mode-tab" title="先固定數字，再點擊格子連續填入">
+                🎯 選數字連續填
+              </button>
+            </div>
+
+            <button id="btn-draft-mode" class="btn-toggle">
+              ✏️ 筆記草稿模式：<span id="draft-status-text">關閉</span>
+            </button>
+            
+            <label class="toggle-switch">
+              <input type="checkbox" id="chk-auto-check">
+              <span class="toggle-label">即時顯示衝突提示</span>
+            </label>
+          </div>
+
+          <!-- 數字鍵盤 -->
+          <div id="numpad" class="numpad-grid"></div>
+
+          <!-- 主動作按鈕 -->
+          <div class="main-buttons">
+            <button id="btn-hint" class="btn-hint">
+              🔍 解題提示
+            </button>
+            <button id="btn-submit" class="btn-submit">
+              📤 繳交答案檢查
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾聲明與資訊 -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <p>🧩 數獨 300 題互動教學網站 | 適合學生自主學習與班級教學使用</p>
+      <p>資料出處：引用洪進益老師（小益老師教你玩數學解謎）分享之《低中高數獨300題》教材</p>
+      <p class="copyright">版權歸原作者所有 • 本互動軟體供教學與個人自主學習免費使用</p>
+    </div>
+  </footer>
+
+  <!-- 模態框 1：繳交答案反饋 modal -->
+  <div id="modal-feedback" class="modal-overlay">
+    <div class="modal-card">
+      <div id="feedback-icon" class="modal-icon">🎉</div>
+      <h3 id="feedback-title" class="modal-title">繳交結果</h3>
+      
+      <div id="feedback-body" class="modal-body">
+        <!-- 診斷訊息動態注入 -->
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-close-feedback" class="btn-primary">確定並繼續</button>
+        <button id="btn-next-puzzle" class="btn-success" style="display:none;">下一題 ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模態框 2：學生個人資訊 modal -->
+  <div id="modal-student-info" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-icon">👤</div>
+      <h3 class="modal-title">學生個人資料</h3>
+      <p class="modal-desc">請填寫您的資料，登錄雲端學習歷程。</p>
+      
+      <form id="form-student-info" class="form-group">
+        <label>
+          班級：
+          <input type="text" id="input-class" placeholder="例如：三年二班" required>
+        </label>
+        <label>
+          姓名：
+          <input type="text" id="input-name" placeholder="例如：王小明" required>
+        </label>
+        <label>
+          座號：
+          <input type="text" id="input-no" placeholder="例如：12號">
+        </label>
+        <div class="modal-footer">
+          <button type="submit" class="btn-primary">儲存並同步雲端</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 模態框 3：學習歷程與證明書 modal -->
+  <div id="modal-report" class="modal-overlay">
+    <div class="modal-card modal-large">
+      <div class="modal-header">
+        <h3>🏆 數獨自主學習成果卡</h3>
+        <button id="btn-close-report" class="btn-close">&times;</button>
+      </div>
+
+      <div id="report-printable" class="certificate-container">
+        <div class="cert-header">
+          <h2>🎓 數獨大師 學習完成證明</h2>
+          <p class="cert-subtitle">《數獨300題》自主學習成果紀錄</p>
+        </div>
+
+        <div class="cert-student-info">
+          <p><strong>班級：</strong><span id="cert-class">--</span></p>
+          <p><strong>姓名：</strong><span id="cert-name">訪客學生</span></p>
+          <p><strong>統計日期：</strong><span id="cert-date">--</span></p>
+        </div>
+
+        <div class="cert-stats-grid">
+          <div class="stat-box">
+            <div class="stat-number" id="cert-total-completed">0 / 300</div>
+            <div class="stat-label">總完成題數</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" id="cert-total-stars">0 ★</div>
+            <div class="stat-label">獲得總星數</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" id="cert-low-count">0 / 100</div>
+            <div class="stat-label">低年級 (4x4)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" id="cert-mid-count">0 / 100</div>
+            <div class="stat-label">中年級 (6x6)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" id="cert-high-count">0 / 100</div>
+            <div class="stat-label">高年級 (9x9)</div>
+          </div>
+        </div>
+
+        <div class="cert-footer">
+          <div class="cert-attribution">
+            教材出處：引用洪進益老師（小益老師教你玩數學解謎）分享之《數獨300題》
+          </div>
+          <div class="cert-signature">
+            教師認證簽章：__________________
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-print-report" class="btn-secondary">🖨️ 列印 / 儲存 PDF</button>
+        <button id="btn-clear-data" class="btn-danger-outline">⚠️ 清空本機紀錄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模態框 4：老師端即時班級看板 modal -->
+  <div id="modal-teacher" class="modal-overlay">
+    <div class="modal-card modal-large">
+      <div class="modal-header">
+        <h3>📊 老師班級即時學習看板 (Firebase 雲端連線)</h3>
+        <button id="btn-close-teacher" class="btn-close">&times;</button>
+      </div>
+
+      <div class="teacher-toolbar">
+        <input type="text" id="teacher-search-input" placeholder="🔍 搜尋班級或姓名..." class="search-input">
+        <button id="btn-refresh-teacher" class="btn-secondary">🔄 重新整理</button>
+        <button id="btn-export-csv" class="btn-success">📥 匯出全班成績 CSV</button>
+      </div>
+
+      <div class="table-container">
+        <table class="teacher-table">
+          <thead>
+            <tr>
+              <th>班級</th>
+              <th>姓名</th>
+              <th>座號</th>
+              <th>總完成題數</th>
+              <th>獲得總星數</th>
+              <th>低年級 (4x4)</th>
+              <th>中年級 (6x6)</th>
+              <th>高年級 (9x9)</th>
+              <th>最後更新時間</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-table-body">
+            <tr><td colspan="9" style="text-align:center;">載入雲端班級資料中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-footer" style="margin-top: 16px;">
+        <button id="btn-close-teacher-bottom" class="btn-primary">關閉看板</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="puzzles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
