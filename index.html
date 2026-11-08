@@ -1,1 +1,287 @@
-<!DOCTYPE html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex, nofollow"><title>Protected Page</title><script type=module>function K(e){return Uint8Array.from(atob(e),r=>r.charCodeAt(0))}function d(e){const r=document.querySelector(e);if(r)return r;throw new Error(`No element found with selector: "${e}"`)}const s=d("input"),f=d("header"),E=d("#msg"),p=d("form"),l=d("#load");let v,S,b,L;document.addEventListener("DOMContentLoaded",async()=>{const e=d("pre[data-i]");if(!e.innerText){s.disabled=!0,m("No encrypted payload.");return}L=Number(e.dataset.i);const r=K(e.innerText);if(v=r.slice(0,32),S=r.slice(32,48),b=r.slice(48),location.hash){const o=location.href.split("#");s.value=o[1],history.replaceState(null,"",o[0])}sessionStorage.k||s.value?await x():(u(l),y(p),f.classList.replace("hidden","flex"),s.focus())});var h,g;const c=((h=window.crypto)==null?void 0:h.subtle)||((g=window.crypto)==null?void 0:g.webkitSubtle);c||(m("SubtleCrypto is missing"),s.disabled=!0);function y(e){e.classList.remove("hidden")}function u(e){e.classList.add("hidden")}function m(e){E.innerText=e,f.classList.add("red")}p.addEventListener("submit",async e=>{e.preventDefault(),await x()});async function O(e){return new Promise(r=>setTimeout(r,e))}async function x(){l.lastElementChild.innerText="Decrypting...",u(f),u(p),y(l),await O(60);try{const e=await C({salt:v,iv:S,ciphertext:b,iterations:L},s.value);document.write(e),document.close()}catch(e){u(l),y(p),f.classList.replace("hidden","flex"),sessionStorage.k?sessionStorage.removeItem("k"):m("Wrong password."),s.value="",s.focus()}}async function A(e,r,o){const i=new TextEncoder,t=await c.importKey("raw",i.encode(r),"PBKDF2",!1,["deriveKey"]);return await c.deriveKey({name:"PBKDF2",salt:e,iterations:o,hash:"SHA-256"},t,{name:"AES-GCM",length:256},!0,["decrypt"])}async function N(e){return c.importKey("jwk",e,"AES-GCM",!0,["decrypt"])}async function C({salt:e,iv:r,ciphertext:o,iterations:i},t){const n=new TextDecoder,a=sessionStorage.k?await N(JSON.parse(sessionStorage.k)):await A(e,t,i),w=new Uint8Array(await c.decrypt({name:"AES-GCM",iv:r},a,o));if(!w)throw"Malformed data";return sessionStorage.k=JSON.stringify(await c.exportKey("jwk",a)),n.decode(w)}</script><style>*,:before,:after{box-sizing:border-box;border:0}html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif}body{margin:0;line-height:inherit}a{color:inherit;text-decoration:inherit}button,input{font-family:inherit;font-size:100%;line-height:inherit;color:inherit;margin:0;padding:0}button{text-transform:none}button,[type=button],[type=reset],[type=submit]{-webkit-appearance:button}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}p{margin:0}input::-moz-placeholder,input:-ms-input-placeholder,input::placeholder{opacity:1}:disabled{cursor:default}svg{display:block;vertical-align:middle}[hidden]{display:none}:root{--gray-800: #292524;--gray-700: #433f3b}html,body{color:#fff;font-weight:300}main{background:#000;height:100vh;letter-spacing:.025em;padding:4rem 1rem 1rem}.box{max-width:24rem;width:100%;background:var(--gray-800);padding:1rem;border-radius:.125rem;margin:0 auto;height:170px}header{align-items:center;margin-bottom:1rem;gap:.5rem}#pwd{font-weight:200;border-radius:.125rem;background:var(--gray-800);border:1px solid var(--gray-700);padding:.5rem 1rem;width:100%;color:#fff}#pwd:focus{outline:2px solid transparent;outline-offset:2px}.hidden{display:none!important}.flex{display:flex}#load{display:flex;align-items:center;justify-content:center;height:100%}.red{color:#dc2626}.spinner{pointer-events:none;width:1.5rem;height:1.5rem;border:3px solid transparent;border-color:#fff;border-right-width:2px;border-radius:50%;-webkit-animation:spin .5s linear infinite;animation:spin .5s linear infinite;margin-right:.5rem}#load p:last-child{font-size:1.125rem;line-height:1.75rem}[type=submit]{border-radius:.125rem;color:#000;background:#fff;width:100%;padding:.5rem 0;margin-top:1rem;cursor:pointer}@keyframes spin{to{transform:rotate(360deg)}}#locked{width:1.5rem;height:1.5rem}#msg{font-size:.875rem;line-height:1.25rem}@media(min-width:475px){main{padding-top:10rem}#msg,a{font-size:1rem;line-height:1.5rem}}</style></head><body><main><div class=box><div id=load><p class=spinner></p><p>Loading...</p></div><header class=hidden><svg id=locked fill=currentColor viewBox="0 0 20 20" xmlns=http://www.w3.org/2000/svg><path fill-rule=evenodd d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule=evenodd></path></svg><p id=msg>This page is password protected.</p></header><form class=hidden><input type=password id=pwd name=pwd aria-label=Password autofocus> <input type=submit value=Submit></form></div></main><pre class="hidden" data-i="2e+6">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</pre></body></html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分數魔法烘焙屋選單傳送門 - 國小二至四年級數學分數系列互動網站</title>
+  
+  <!-- SEO 元數據 -->
+  <meta name="description" content="歡迎光臨分數魔法烘焙屋傳送門！專為國小二、三、四年級學生設計的分數學習入口網站。精選單位分數、分數初步認識、同分母加減法與等值分數等多款好玩、吸睛的魔法烘焙互動遊戲，快樂學習分數概念！">
+  <meta name="keywords" content="分數, 等值分數, 單位分數, 分數的加減, 國小數學, 互動教學網頁, 分數魔法烘焙屋, 康軒數學">
+  <meta name="author" content="林敬修老師 & Antigravity">
+  
+  <!-- Google Fonts 遊戲感可愛字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- 引入專屬樣式表 -->
+  <link rel="stylesheet" href="portal_assets/css/portal.css">
+</head>
+<body>
+
+  <!-- 背景漂浮碎星裝飾 -->
+  <div class="bg-sparkles"></div>
+
+  <div class="portal-container">
+    
+    <!-- 頂部 Hero 區：世界觀引言 -->
+    <header class="hero-section">
+      <div class="hero-mascot-container">
+        <span class="mascot cat">🐱</span>
+        <span class="mascot bunny">🐰</span>
+      </div>
+      <h1 class="hero-title">分數魔法烘焙屋 🚪✨</h1>
+      
+      <div class="hero-intro-bubble">
+        <p class="hero-intro-text">
+          哈囉！實習烘焙魔法師！歡迎來到<strong>分數魔法烘焙屋</strong>！在這裡，每一盤香噴噴的蛋糕、披薩與五彩繽紛的糖果，都是用神奇的「分數」調配出來的喔！我們為<strong>國小二年級、三年級、四年級</strong>的你們，準備了 5 個神祕的烘焙修煉場。快點擊下方的魔法傳送門，跟著魔法小動物們一起破解關卡、收集星星，成為大名鼎鼎的特級魔法烘焙大師吧！
+        </p>
+      </div>
+
+      <!-- 讀題語音按鈕 -->
+      <button id="btn-tts-intro" class="tts-btn" title="朗讀魔法引言">
+        <span class="btn-icon">🔊</span>
+        <span class="btn-text">聽聽魔法引言</span>
+      </button>
+    </header>
+
+    <!-- 主體內容：遊戲選擇卡片格線 -->
+    <main class="portal-grid">
+
+      <!-- 烘焙屋 1.0 (二年級單位分數) -->
+      <article class="magic-card v1" id="card-v1">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-emoji">🧁</span>
+            <h2 class="card-title">分數魔法烘焙屋 1.0</h2>
+          </div>
+          <span class="grade-badge"><span class="badge-icon">🎒</span> 適合二年級</span>
+        </div>
+        <p class="card-desc">認識什麼是平分，動手切蛋糕與巧克力，感受幾分之一的單位分數魔法，並幫助貪吃熊比大小！</p>
+        
+        <!-- 卡片折疊詳細介紹 -->
+        <button class="drawer-toggle-btn" aria-expanded="false">
+          <span class="arrow-icon">▼</span> <span>查看關卡與內容</span>
+        </button>
+        <div class="card-drawer">
+          <div class="drawer-inner">
+            <div class="drawer-content-box">
+              <div class="info-item">
+                <div class="info-title">💡 學習焦點</div>
+                <div class="info-text">理解平分概念、認識「幾分之一」（單位分數）、比較分子是 1 的分數大小。</div>
+              </div>
+              <div class="info-item">
+                <div class="info-title">🎮 精采關卡</div>
+                <div class="info-text">「平分小偵探」尋找平分圖形、「點心魔法師」調配單位分數、「貪吃熊比大小」趣味天平。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 傳送按鈕 -->
+        <a href="2026_二年級數學：單位分數/index.html" class="portal-go-btn" id="btn-link-v1" target="_blank">
+          <span>進入烘焙屋 1.0</span> <span class="btn-arrow">➔</span>
+        </a>
+      </article>
+
+      <!-- 烘焙屋 2.0 (三年級上分數) -->
+      <article class="magic-card v2" id="card-v2">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-emoji">🍪</span>
+            <h2 class="card-title">分數魔法烘焙屋 2.0</h2>
+          </div>
+          <span class="grade-badge"><span class="badge-icon">🎒</span> 適合三年級</span>
+        </div>
+        <p class="card-desc">認識分母在 12 以內的真分數，並學習如何包裝一整盒糖果的離散量分數，控制輸送帶並在天平上比大小！</p>
+        
+        <!-- 卡片折疊詳細介紹 -->
+        <button class="drawer-toggle-btn" aria-expanded="false">
+          <span class="arrow-icon">▼</span> <span>查看關卡與內容</span>
+        </button>
+        <div class="card-drawer">
+          <div class="drawer-inner">
+            <div class="drawer-content-box">
+              <div class="info-item">
+                <div class="info-title">💡 學習焦點</div>
+                <div class="info-text">認識真分數（分母在 12 以內）、離散量分數（一盒甜點有幾個）、分數在數線上的定位。</div>
+              </div>
+              <div class="info-item">
+                <div class="info-title">🎮 精采關卡</div>
+                <div class="info-text">「平分魔法切切樂」作圖、「魔法甜點包裝盒」裝箱、「魔法點心輸送帶」數線擺放、「魔法天平比大小」。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 傳送按鈕 -->
+        <a href="2026_三年級上學期_數學：分數/index.html" class="portal-go-btn" id="btn-link-v2" target="_blank">
+          <span>進入烘焙屋 2.0</span> <span class="btn-arrow">➔</span>
+        </a>
+      </article>
+
+      <!-- 烘焙屋 3.0 (三年級下加減) -->
+      <article class="magic-card v3" id="card-v3">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-emoji">🍩</span>
+            <h2 class="card-title">分數魔法烘焙屋 3.0</h2>
+          </div>
+          <span class="grade-badge"><span class="badge-icon">🎒</span> 適合三年級</span>
+        </div>
+        <p class="card-desc">掌握分數的加法與減法魔法！幫助廚神調配完美的麵包原料包，並防範貪吃小老鼠偷吃點心！</p>
+        
+        <!-- 卡片折疊詳細介紹 -->
+        <button class="drawer-toggle-btn" aria-expanded="false">
+          <span class="arrow-icon">▼</span> <span>查看關卡與內容</span>
+        </button>
+        <div class="card-drawer">
+          <div class="drawer-inner">
+            <div class="drawer-content-box">
+              <div class="info-item">
+                <div class="info-title">💡 學習焦點</div>
+                <div class="info-text">同分母分數的加減法運算、理解「分母不變，只加減分子」守恆、整數 1 減分數。</div>
+              </div>
+              <div class="info-item">
+                <div class="info-title">🎮 精采關卡</div>
+                <div class="info-text">「魔法麵包拼拼樂」和1一樣大、「魔法吐司大烤爐」加法、「老鼠小偷的挑戰」減法、「神奇彩帶裝飾秀」1減分數。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 傳送按鈕 -->
+        <a href="2026_三年級下學期_數學：分數的加減/index.html" class="portal-go-btn" id="btn-link-v3" target="_blank">
+          <span>進入烘焙屋 3.0</span> <span class="btn-arrow">➔</span>
+        </a>
+      </article>
+
+      <!-- 烘焙屋 4.0 (四年級上進階) -->
+      <article class="magic-card v4" id="card-v4">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-emoji">🍞</span>
+            <h2 class="card-title">分數魔法烘焙屋 4.0</h2>
+          </div>
+          <span class="grade-badge"><span class="badge-icon">🎒</span> 適合四年級</span>
+        </div>
+        <p class="card-desc">解鎖真分數、假分數與帶分數的變身魔法，在魔法秤上進行複雜的帶分數加減，甚至在倍數烤箱中進行乘法！</p>
+        
+        <!-- 卡片折疊詳細介紹 -->
+        <button class="drawer-toggle-btn" aria-expanded="false">
+          <span class="arrow-icon">▼</span> <span>查看關卡與內容</span>
+        </button>
+        <div class="card-drawer">
+          <div class="drawer-inner">
+            <div class="drawer-content-box">
+              <div class="info-item">
+                <div class="info-title">💡 學習焦點</div>
+                <div class="info-text">認識假分數與帶分數並學會互換、同分母帶分數的加減（進退位）、分數乘以整數的乘法。</div>
+              </div>
+              <div class="info-item">
+                <div class="info-title">🎮 精采關卡</div>
+                <div class="info-text">「認識與互換魔法屋」、「分數比大小天平」、「同分母加減魔法秤」、「倍數烤箱魔法陣」乘法挑戰。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 傳送按鈕 -->
+        <a href="2026_四年級上學期_數學：分數/index.html" class="portal-go-btn" id="btn-link-v4" target="_blank">
+          <span>進入烘焙屋 4.0</span> <span class="btn-arrow">➔</span>
+        </a>
+      </article>
+
+      <!-- 烘焙屋 5.0 (四年級下等值) -->
+      <article class="magic-card v5" id="card-v5">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-emoji">🍰</span>
+            <h2 class="card-title">分數魔法烘焙屋 5.0</h2>
+          </div>
+          <span class="grade-badge"><span class="badge-icon">🎒</span> 適合四年級</span>
+        </div>
+        <p class="card-desc">探索大小相同卻長得不一樣的「等值分數」，在天平上調配神奇的乘除法約擴分藥水，並完成數線尋寶！</p>
+        
+        <!-- 卡片折疊詳細介紹 -->
+        <button class="drawer-toggle-btn" aria-expanded="false">
+          <span class="arrow-icon">▼</span> <span>查看關卡與內容</span>
+        </button>
+        <div class="card-drawer">
+          <div class="drawer-inner">
+            <div class="drawer-content-box">
+              <div class="info-item">
+                <div class="info-title">💡 學習焦點</div>
+                <div class="info-text">等值分數的定義、分子分母同時乘以或除以相同的數（分數大小不變）、分數與小數的互換、數線上的等值分數定位。</div>
+              </div>
+              <div class="info-item">
+                <div class="info-title">🎮 精采關卡</div>
+                <div class="info-text">「切蛋糕／分甜甜圈」自由探索、「等值披薩大配對」、「魔法糖果包裝員」分組、「等值變換天平」鍊金術、「數線跳跳尋寶記」。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 傳送按鈕 -->
+        <a href="2026_四年級下學期_數學：等值分數/index.html" class="portal-go-btn" id="btn-link-v5" target="_blank">
+          <span>進入烘焙屋 5.0</span> <span class="btn-arrow">➔</span>
+        </a>
+      </article>
+
+    </main>
+
+    <!-- 額外學習區：分數修煉成長路徑 -->
+    <section class="learning-path-section">
+      <div class="section-title-wrap">
+        <span class="section-title-icon">🧭</span>
+        <h2 class="section-title">分數魔法學習地圖</h2>
+      </div>
+      <div class="path-steps-container">
+        
+        <div class="path-step s1">
+          <span class="path-step-badge">第一步</span>
+          <h3 class="path-step-title">單位分數 (1.0)</h3>
+          <p class="path-step-desc">學會如何公平分蛋糕，認得什麼是平分，並知道幾分之一有多大！</p>
+        </div>
+        
+        <div class="path-step s2">
+          <span class="path-step-badge">第二步</span>
+          <h3 class="path-step-title">分數的認識 (2.0)</h3>
+          <p class="path-step-desc">認識除了 1 之外的分數，把一整盒糖果包裝起來，並在數線找出分數！</p>
+        </div>
+        
+        <div class="path-step s3">
+          <span class="path-step-badge">第三步</span>
+          <h3 class="path-step-title">分數的加減 (3.0)</h3>
+          <p class="path-step-desc">把很多片切好的蛋糕加在一起，或是減掉被小老鼠偷吃的分量！</p>
+        </div>
+        
+        <div class="path-step s4">
+          <span class="path-step-badge">第四步</span>
+          <h3 class="path-step-title">假/帶分數與分數的整數倍 (4.0)</h3>
+          <p class="path-step-desc">認識分子比分母大的分數，學會帶分數加減與分數的整數乘法！</p>
+        </div>
+        
+        <div class="path-step s5">
+          <span class="path-step-badge">第五步</span>
+          <h3 class="path-step-title">等值分數 (5.0)</h3>
+          <p class="path-step-desc">用乘法和除法藥水調配大小一樣的等值分數，並學會分數和小數互換！</p>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="portal-footer">
+      <p class="footer-slogan">🧁 快樂烘焙，分數學習真有趣！ 🍰</p>
+      <p>本系列網站內容係參考康軒版國小數學教材「分數」單元編製。</p>
+      <p>設計者：國立屏科實驗高級中等學校(國小部) 林敬修老師 與 Antigravity 共同創作</p>
+    </footer>
+
+  </div>
+
+  <!-- 引入專屬互動腳本 -->
+  <script src="portal_assets/js/portal.js"></script>
+</body>
+</html>
