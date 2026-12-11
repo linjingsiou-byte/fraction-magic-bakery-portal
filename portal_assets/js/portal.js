@@ -253,7 +253,7 @@ function spawnSparkles(x, y) {
 function initGitHubPagesLinks() {
   if (window.location.hostname.includes('github.io')) {
     const linkMap = {
-      'btn-link-v1': 'https://linjingsiou-byte.github.io/fraction-bakery-game/',
+      'btn-link-v1': 'https://linjingsiou-byte.github.io/grade2-math-fraction-game/',
       'btn-link-v2': 'https://linjingsiou-byte.github.io/grade3-math-fraction-game/',
       'btn-link-v3': 'https://linjingsiou-byte.github.io/fraction-magic-bakery-3/',
       'btn-link-v4': 'https://linjingsiou-byte.github.io/fraction-bakery-game-4/',
